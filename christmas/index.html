@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>我為你準備了一份聖誕驚喜｜點一下星星吧</title>
+<meta name="description" content="拆開禮物盒，點亮夜空裡的 12 顆星，收下聖誕祝福；也可以寫上朋友的名字，做一份專屬祝福送給他。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --night:#060f22; --night2:#0c1f42; --ink:#f6efdc; --muted:#b7c3da;
+    --gold:#f2c96d; --gold2:#ffe6ab; --rose:#f0a6b8;
+    --tiffany:#7fd8cf; --tiffany-deep:#1f7a72;
+    --card:rgba(12,28,56,.78); --line:rgba(246,239,220,.16);
+  }
+  html{background:var(--night);scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);overflow-x:hidden;min-height:100dvh;
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    background:
+      radial-gradient(110% 55% at 88% -8%,#21457e 0%,transparent 55%),
+      radial-gradient(80% 45% at -10% 22%,#123a4a 0%,transparent 52%),
+      linear-gradient(180deg,#050d1e 0%,var(--night2) 42%,#081831 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+  .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 18px 30px}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--tiffany);outline-offset:3px;border-radius:8px}
+
+  /* ---------- opening gift ---------- */
+  .hero{position:relative;text-align:center;padding:44px 4px 30px;min-height:94dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .hero .merry{margin:0 0 14px;font-size:12px;letter-spacing:.42em;text-indent:.42em;color:var(--tiffany);font-weight:700}
+  .hero .for-name{margin:0;font-family:"Noto Serif TC",serif;font-size:clamp(21px,5.6vw,28px);
+    font-weight:700;color:var(--gold2);min-height:1.4em}
+  .hero h1{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.02em;
+    font-size:clamp(34px,9vw,56px);line-height:1.32;margin:8px 0 12px}
+  .hero h1 .gold{color:var(--gold2)}
+  .hero .sub{color:var(--muted);font-size:15.5px;line-height:1.8;margin:0}
+  .gift-btn{position:relative;margin-top:26px;border:0;background:transparent;cursor:pointer;
+    padding:10px 18px 2px;-webkit-tap-highlight-color:transparent}
+  .gift-btn svg{width:min(240px,62vw);height:auto;display:block;overflow:visible;
+    filter:drop-shadow(0 22px 34px rgba(0,0,0,.45))}
+  .gift-btn:not(.opened) svg{animation:giftBob 3.2s ease-in-out infinite;transform-origin:50% 88%}
+  @keyframes giftBob{0%,100%{transform:translateY(0) rotate(0)}8%{transform:translateY(-5px) rotate(-1.6deg)}
+    16%{transform:translateY(0) rotate(1.6deg)}24%{transform:translateY(-3px) rotate(-1deg)}32%{transform:none}}
+  .gift-glow{position:absolute;left:50%;top:52%;width:280px;height:280px;margin:-140px 0 0 -140px;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(242,201,109,.30) 0%,rgba(127,216,207,.12) 46%,transparent 68%);
+    animation:glowPulse 3.2s ease-in-out infinite}
+  @keyframes glowPulse{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+  .lid{transition:transform .85s cubic-bezier(.3,1.4,.5,1),opacity .6s;transform-origin:50% 100%}
+  .beam{opacity:0;transition:opacity .7s .15s}
+  .gift-btn.opened{cursor:default}
+  .gift-btn.opened .lid{transform:translate(64px,-118px) rotate(38deg)}
+  .gift-btn.opened .beam{opacity:1}
+  .gift-btn.opened svg{animation:giftPop .7s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes giftPop{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+  .hero-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold2);
+    pointer-events:none;z-index:5;animation:heroSpark 1.05s ease-out forwards}
+  @keyframes heroSpark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+  .tap-hint{margin-top:18px;display:inline-flex;align-items:center;gap:9px;min-height:46px;
+    padding:11px 22px;border-radius:999px;border:1px solid rgba(242,201,109,.55);
+    color:var(--gold2);font-weight:700;font-size:15px;background:rgba(242,201,109,.08)}
+  .tap-hint .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:dotPulse 1.6s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+  .go-stars{margin-top:18px;display:none;align-items:center;gap:8px;min-height:52px;padding:13px 30px;
+    border-radius:999px;border:0;cursor:pointer;font-weight:900;font-size:16.5px;color:#3a2a08;
+    background:linear-gradient(180deg,#ffdf9e,var(--gold));box-shadow:0 12px 30px rgba(242,201,109,.35)}
+  .go-stars.show{display:inline-flex;animation:pop .55s cubic-bezier(.34,1.4,.64,1)}
+  .scroll-cue{margin-top:26px;color:#7e92b4;font-size:12.5px;letter-spacing:.14em}
+
+  /* ---------- star sky ---------- */
+  .section-head{text-align:center;padding:34px 6px 16px}
+  .section-head h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(25px,6.4vw,36px);
+    line-height:1.4;margin:0 0 8px}
+  .section-head h2 .gold{color:var(--gold2)}
+  .section-head p{color:var(--muted);font-size:15px;line-height:1.75;margin:0}
+  .sky{position:relative;height:470px;border-radius:28px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 24px 54px rgba(0,0,0,.42);
+    background:linear-gradient(180deg,#081733 0%,#0d2650 58%,#0a1f3e 100%)}
+  .aurora{position:absolute;left:-20%;right:-20%;top:-16%;height:58%;pointer-events:none;opacity:.55;
+    background:
+      radial-gradient(46% 90% at 26% 40%,rgba(127,216,207,.34),transparent 70%),
+      radial-gradient(42% 90% at 68% 30%,rgba(150,140,255,.26),transparent 70%),
+      radial-gradient(30% 80% at 88% 48%,rgba(240,166,184,.20),transparent 70%);
+    filter:blur(18px);animation:auroraDrift 11s ease-in-out infinite alternate}
+  @keyframes auroraDrift{from{transform:translateX(-2.5%) skewX(-4deg)}to{transform:translateX(2.5%) skewX(3deg)}}
+  .moon{position:absolute;top:5%;right:7%;width:56px;height:56px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#fff8e0,#f2d894 72%);
+    box-shadow:0 0 0 12px rgba(242,217,148,.10),0 0 44px 14px rgba(242,217,148,.34)}
+  .moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 66% 62%,rgba(180,150,80,.35) 0 7px,transparent 8px),
+               radial-gradient(circle at 40% 70%,rgba(180,150,80,.3) 0 5px,transparent 6px)}
+  .bgstar{position:absolute;border-radius:50%;background:#e2ebff;pointer-events:none;
+    animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.22}50%{opacity:.95}}
+  .shoot{position:absolute;width:118px;height:2px;border-radius:2px;pointer-events:none;opacity:0;z-index:2;
+    background:linear-gradient(90deg,transparent,#fff3cf);transform:rotate(-24deg)}
+  .shoot.go{animation:shoot 1.15s ease-out}
+  @keyframes shoot{0%{opacity:0;translate:0 0}12%{opacity:1}100%{opacity:0;translate:-200px 88px}}
+  .sound-toggle{position:absolute;bottom:14px;left:14px;z-index:8;min-height:40px;padding:8px 14px;
+    border-radius:999px;border:1px solid var(--line);background:rgba(6,15,34,.55);color:var(--muted);
+    font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+  .sky-locked-note{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:7;
+    width:max-content;max-width:86%;text-align:center;padding:14px 20px;border-radius:18px;
+    background:rgba(6,15,34,.66);border:1px solid var(--line);backdrop-filter:blur(8px);
+    font-family:"Noto Serif TC",serif;font-size:17px;font-weight:700;line-height:1.7}
+  .sky.unlocked .sky-locked-note{display:none}
+  .star{position:absolute;border:0;background:transparent;cursor:pointer;padding:0;z-index:4;
+    -webkit-tap-highlight-color:transparent;opacity:.45;transition:opacity .6s}
+  .sky.unlocked .star{opacity:1}
+  .star svg{width:100%;height:100%;overflow:visible;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .star path{fill:#93aacd;opacity:.6;transition:fill .3s,opacity .3s,filter .3s}
+  .sky.unlocked .star:not(.lit) svg{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(.84)}50%{transform:scale(1.02)}}
+  .star:hover svg{transform:scale(1.18)}
+  .star.lit path{opacity:1}
+  .star.lit svg{transform:scale(1.24)}
+  .star.c-gold.lit path{fill:var(--gold);filter:drop-shadow(0 0 10px rgba(242,201,109,.95))}
+  .star.c-tiffany.lit path{fill:var(--tiffany);filter:drop-shadow(0 0 10px rgba(127,216,207,.95))}
+  .star.c-rose.lit path{fill:var(--rose);filter:drop-shadow(0 0 10px rgba(240,166,184,.95))}
+  .star .ring{position:absolute;inset:3px;border-radius:50%;border:2px solid var(--gold2);opacity:0;pointer-events:none}
+  .star.burst .ring{animation:ring .7s ease-out}
+  @keyframes ring{0%{opacity:.95;transform:scale(.45)}100%{opacity:0;transform:scale(1.95)}}
+  .spark{position:absolute;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:6;
+    animation:spark .8s ease-out forwards}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+  .hills{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:150px;pointer-events:none;z-index:1}
+  .tree-light{animation:treeTwinkle 1.8s ease-in-out infinite}
+  @keyframes treeTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+
+  /* ---------- blessing card ---------- */
+  .blessing{position:relative;z-index:6;background:var(--card);border:1px solid var(--line);
+    border-radius:22px;padding:22px 22px 18px;text-align:center;backdrop-filter:blur(10px);
+    box-shadow:0 18px 44px rgba(0,0,0,.4);margin:-34px 10px 0}
+  .blessing .count{font-size:12.5px;letter-spacing:.16em;color:var(--tiffany);font-weight:700;margin:0 0 8px}
+  .blessing .for-line{margin:0 0 4px;color:var(--gold2);font-size:14px;font-weight:700;min-height:1.2em}
+  .blessing .text{font-family:"Noto Serif TC",serif;font-size:clamp(20px,5.4vw,27px);font-weight:700;
+    line-height:1.65;margin:0;min-height:2.2em;display:flex;align-items:center;justify-content:center}
+  .pop{animation:pop .55s cubic-bezier(.34,1.4,.64,1)}
+  @keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
+  .dots{display:flex;gap:7px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+  .dots i{width:9px;height:9px;background:rgba(246,239,220,.18);transition:background .3s,box-shadow .3s;
+    clip-path:polygon(50% 0,63% 37%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,37% 37%)}
+  .dots i.on{background:var(--gold);box-shadow:0 0 10px rgba(242,201,109,.95)}
+  .ghost-btn{margin-top:12px;min-height:46px;padding:10px 20px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(127,216,207,.55);background:transparent;color:var(--tiffany);
+    font-size:14.5px;font-weight:700}
+  .ghost-btn:active{background:rgba(127,216,207,.14)}
+  .ghost-btn[hidden]{display:none}
+  .finale{display:none;margin:14px auto 2px;max-width:520px;padding:14px 18px;border-radius:16px;
+    background:linear-gradient(160deg,rgba(242,201,109,.18),rgba(127,216,207,.12));
+    border:1px solid rgba(242,201,109,.45);font-family:"Noto Serif TC",serif;
+    font-size:17px;font-weight:700;line-height:1.75}
+  .finale.show{display:block;animation:pop .6s cubic-bezier(.34,1.4,.64,1)}
+
+  /* ---------- make one for a friend ---------- */
+  .maker{margin-top:26px;border:1px solid var(--line);border-radius:24px;padding:24px 22px;
+    background:linear-gradient(165deg,rgba(31,122,114,.20),rgba(12,28,56,.72) 58%)}
+  .maker h2{font-family:"Noto Serif TC",serif;font-size:clamp(23px,6vw,30px);font-weight:900;
+    line-height:1.45;margin:0 0 8px;text-align:center}
+  .maker .lead{color:var(--muted);font-size:15px;line-height:1.8;margin:0 auto 18px;
+    text-align:center;max-width:520px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field label{display:block;font-size:13.5px;font-weight:700;color:var(--tiffany);margin:0 0 7px}
+  .field input{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;font-size:16px;
+    border:1px solid var(--line);background:rgba(6,15,34,.6);color:var(--ink)}
+  .field input::placeholder{color:#7286a6}
+  .field input.shake{animation:shake .45s ease}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .pick-row{display:flex;align-items:stretch;gap:10px;margin-top:14px}
+  .pick-text{flex:1;display:flex;align-items:center;padding:12px 16px;border-radius:14px;
+    border:1px dashed rgba(242,201,109,.5);background:rgba(242,201,109,.06);
+    font-family:"Noto Serif TC",serif;font-size:16.5px;font-weight:700;line-height:1.65}
+  .shuffle-btn{flex:0 0 auto;min-height:52px;padding:10px 16px;border-radius:14px;cursor:pointer;
+    border:1px solid rgba(127,216,207,.55);background:transparent;color:var(--tiffany);font-weight:700;font-size:14.5px}
+  .make-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;
+    margin-top:16px;border:0;border-radius:999px;cursor:pointer;font-weight:900;font-size:17px;color:#3a2a08;
+    background:linear-gradient(180deg,#ffdf9e,var(--gold));box-shadow:0 12px 30px rgba(242,201,109,.32)}
+  .make-btn:active{transform:translateY(1px)}
+  .maker-status{min-height:1.5em;margin:12px 0 0;text-align:center;color:var(--tiffany);
+    font-size:14px;font-weight:700;line-height:1.6}
+
+  .preview-wrap{display:none;margin-top:8px}
+  .preview-wrap.show{display:block;animation:pop .55s cubic-bezier(.34,1.4,.64,1)}
+  .preview-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(242,201,109,.4);
+    padding:34px 26px 40px;text-align:center;aspect-ratio:4/3.8;max-width:430px;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:
+      radial-gradient(3px 3px at 14% 18%,#fff 60%,transparent 62%),
+      radial-gradient(2.5px 2.5px at 82% 12%,#ffe6ab 60%,transparent 62%),
+      radial-gradient(2px 2px at 66% 30%,#fff 60%,transparent 62%),
+      radial-gradient(3px 3px at 30% 40%,#bfeee9 60%,transparent 62%),
+      radial-gradient(2px 2px at 90% 44%,#fff 60%,transparent 62%),
+      radial-gradient(2.5px 2.5px at 8% 56%,#ffe6ab 60%,transparent 62%),
+      radial-gradient(2px 2px at 48% 14%,#fff 60%,transparent 62%),
+      radial-gradient(90% 55% at 85% -5%,#21457e 0%,transparent 55%),
+      linear-gradient(180deg,#081733 0%,#0d2650 62%,#0a1f3e 100%)}
+  .preview-card .p-moon{position:absolute;top:26px;right:28px;width:40px;height:40px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#fff8e0,#f2d894 72%);
+    box-shadow:0 0 30px 8px rgba(242,217,148,.4)}
+  .preview-card .p-to{margin:0;font-family:"Noto Serif TC",serif;font-size:clamp(22px,6vw,28px);
+    font-weight:900;color:var(--gold2);line-height:1.5}
+  .preview-card .p-intro{margin:8px 0 0;color:var(--muted);font-size:14.5px;line-height:1.7}
+  .preview-card .p-blessing{margin:20px 0 0;font-family:"Noto Serif TC",serif;font-weight:700;
+    font-size:clamp(20px,5.6vw,26px);line-height:1.75}
+  .preview-card .p-from{margin:20px 0 0;color:var(--muted);font-size:14.5px}
+  .preview-card .p-brand{position:absolute;left:0;right:0;bottom:16px;margin:0;
+    font-size:11.5px;letter-spacing:.28em;text-indent:.28em;color:rgba(183,195,218,.75)}
+  .preview-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .preview-actions button{min-height:50px;padding:12px 20px;border-radius:999px;cursor:pointer;
+    font-weight:700;font-size:15px}
+  .btn-gold{border:0;color:#3a2a08;background:linear-gradient(180deg,#ffdf9e,var(--gold))}
+  .btn-ghost{border:1px solid rgba(127,216,207,.55);background:transparent;color:var(--tiffany)}
+
+  footer{text-align:center;margin-top:36px;color:#7e92b4;font-size:13px;line-height:2}
+  footer .brand-small{font-size:12px;letter-spacing:.3em;text-indent:.3em;color:#93a7c6}
+  footer a{color:#9fd8d2;text-decoration:none;font-weight:700;padding:6px 2px;display:inline-block}
+
+  @media (min-width:720px){
+    .sky{height:540px}
+    .hero{padding-top:56px}
+  }
+  @media (max-width:520px){
+    .fields{grid-template-columns:1fr}
+    .sky{height:440px}
+    .blessing{margin:-30px 2px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .gift-btn:not(.opened) svg,.gift-glow,.bgstar,.aurora,.tree-light,
+    .sky.unlocked .star:not(.lit) svg,.tap-hint .dot{animation:none}
+    .shoot{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <!-- opening gift -->
+  <section class="hero" id="hero">
+    <p class="merry">MERRY CHRISTMAS</p>
+    <p class="for-name" id="forName"></p>
+    <h1>我為你準備了<br>一份<span class="gold">聖誕驚喜</span></h1>
+    <p class="sub">點一下禮物盒拆開它，<br>夜空裡的星星會一句一句把祝福送給你。</p>
+
+    <button class="gift-btn" id="giftBtn" type="button" aria-label="點一下禮物盒，拆開聖誕驚喜">
+      <span class="gift-glow" aria-hidden="true"></span>
+      <svg viewBox="0 0 260 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="boxBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a9d94"/><stop offset="1" stop-color="#17635c"/>
+          </linearGradient>
+          <linearGradient id="boxLid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#35b3a8"/><stop offset="1" stop-color="#1f7a72"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffe6ab" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#ffe6ab" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="130" cy="224" rx="86" ry="12" fill="#000" opacity=".35"/>
+        <polygon class="beam" points="86,112 174,112 218,6 42,6" fill="url(#beamGrad)"/>
+        <!-- box body -->
+        <rect x="52" y="118" width="156" height="98" rx="10" fill="url(#boxBody)"/>
+        <rect x="52" y="118" width="156" height="98" rx="10" fill="none" stroke="#7fd8cf" stroke-opacity=".35"/>
+        <rect x="116" y="118" width="28" height="98" fill="#f2c96d"/>
+        <circle cx="82" cy="146" r="4" fill="#ffe6ab" opacity=".8"/>
+        <circle cx="182" cy="164" r="4" fill="#f0a6b8" opacity=".85"/>
+        <circle cx="88" cy="188" r="3.4" fill="#bfeee9" opacity=".8"/>
+        <circle cx="178" cy="196" r="3.4" fill="#ffe6ab" opacity=".8"/>
+        <path d="M130 158 l4.5 9.5 10.4 1.2 -7.7 7 2.1 10.2 -9.3 -5.2 -9.3 5.2 2.1 -10.2 -7.7 -7 10.4 -1.2 Z" fill="#fff3cf"/>
+        <!-- lid + bow -->
+        <g class="lid">
+          <rect x="40" y="88" width="180" height="38" rx="10" fill="url(#boxLid)"/>
+          <rect x="40" y="88" width="180" height="38" rx="10" fill="none" stroke="#7fd8cf" stroke-opacity=".45"/>
+          <rect x="116" y="88" width="28" height="38" fill="#f2c96d"/>
+          <path d="M130 88 C104 58 72 60 74 78 C76 94 108 94 130 88 Z" fill="#f2c96d"/>
+          <path d="M130 88 C156 58 188 60 186 78 C184 94 152 94 130 88 Z" fill="#e9ba55"/>
+          <circle cx="130" cy="86" r="10" fill="#ffe6ab"/>
+        </g>
+      </svg>
+    </button>
+
+    <span class="tap-hint" id="tapHint"><span class="dot" aria-hidden="true"></span>點一下禮物盒，拆開驚喜</span>
+    <button class="go-stars" id="goStars" type="button">去點星星，收祝福 ↓</button>
+    <p class="scroll-cue" id="scrollCue">12 顆星 · 12 句祝福</p>
+  </section>
+
+  <!-- star sky -->
+  <div class="section-head" id="skyHead">
+    <h2>點一下星星，<span class="gold">它會亮起來</span></h2>
+    <p>每一顆星都藏了一句話，慢慢點，<br>把今晚的 12 顆星都點亮。</p>
+  </div>
+
+  <div class="sky" id="sky" aria-label="可以點的星星夜空">
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="shoot" id="shoot" aria-hidden="true"></div>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 聲音開</button>
+    <p class="sky-locked-note">星星還在睡覺<br>先去拆開禮物盒吧</p>
+    <svg class="hills" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,96 Q180,40 380,84 T800,70 L800,150 L0,150 Z" fill="#0e2a52"/>
+      <path d="M0,124 Q240,76 480,112 T800,106 L800,150 L0,150 Z" fill="#081c3a"/>
+      <g fill="#ffd98c">
+        <rect x="150" y="104" width="9" height="11" rx="1.5" opacity=".9"/>
+        <rect x="196" y="112" width="8" height="10" rx="1.5" opacity=".7"/>
+        <rect x="560" y="108" width="9" height="11" rx="1.5" opacity=".85"/>
+      </g>
+      <g transform="translate(664,10)">
+        <path d="M26,0 L44,34 L34,34 L50,62 L38,62 L56,92 L-4,92 L14,62 L2,62 L18,34 L8,34 Z" fill="#14524c"/>
+        <rect x="21" y="92" width="10" height="14" fill="#4a3421"/>
+        <circle class="tree-light" cx="26" cy="44" r="3.6" fill="#f2c96d"/>
+        <circle class="tree-light" cx="16" cy="66" r="3.4" fill="#f0a6b8" style="animation-delay:.5s"/>
+        <circle class="tree-light" cx="36" cy="72" r="3.4" fill="#7fd8cf" style="animation-delay:1s"/>
+        <circle class="tree-light" cx="26" cy="84" r="3.4" fill="#ffe6ab" style="animation-delay:1.4s"/>
+        <path d="M26,-14 l3.4,7.4 8.1.9 -6,5.4 1.7,8 -7.2,-4 -7.2,4 1.7,-8 -6,-5.4 8.1,-.9 Z" fill="#ffe6ab"/>
+      </g>
+      <g transform="translate(76,58) scale(.66)">
+        <path d="M26,0 L44,34 L34,34 L50,62 L38,62 L56,92 L-4,92 L14,62 L2,62 L18,34 L8,34 Z" fill="#0f423e"/>
+        <rect x="21" y="92" width="10" height="14" fill="#3d2b1b"/>
+        <circle class="tree-light" cx="26" cy="56" r="3.6" fill="#f2c96d" style="animation-delay:.8s"/>
+        <circle class="tree-light" cx="18" cy="78" r="3.4" fill="#7fd8cf" style="animation-delay:1.2s"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="blessing" aria-live="polite">
+    <p class="count" id="count">已點亮 0 / 12 顆星</p>
+    <p class="for-line" id="blessingFor"></p>
+    <p class="text" id="blessingText">拆開禮物盒之後，點一顆星，看看它想跟你說什麼。</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="finale" id="finale"></div>
+    <button class="ghost-btn" id="copyBtn" type="button" hidden>複製這句祝福</button>
+  </section>
+
+  <!-- make one for a friend -->
+  <section class="maker" id="maker">
+    <h2>也做一份，送給朋友</h2>
+    <p class="lead">寫上朋友的名字，馬上產生一份專屬祝福。
+      複製轉發文字、或下載祝福卡圖片，傳給想祝福的人，免費玩，不用註冊。</p>
+
+    <div class="fields">
+      <div class="field">
+        <label for="toInput">朋友的名字</label>
+        <input id="toInput" type="text" maxlength="12" placeholder="例如：小美" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fromInput">你的名字（可以不寫）</label>
+        <input id="fromInput" type="text" maxlength="12" placeholder="例如：馨勻" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="pick-row">
+      <p class="pick-text" id="pickText"></p>
+      <button class="shuffle-btn" id="shuffleBtn" type="button">換一句</button>
+    </div>
+
+    <button class="make-btn" id="makeBtn" type="button">產生專屬祝福</button>
+    <p class="maker-status" id="makerStatus" aria-live="polite"></p>
+
+    <div class="preview-wrap" id="previewWrap">
+      <div class="preview-card" id="previewCard">
+        <span class="p-moon" aria-hidden="true"></span>
+        <p class="p-to" id="pTo"></p>
+        <p class="p-intro">我為你準備了一份聖誕驚喜，點一下星星吧。</p>
+        <p class="p-blessing" id="pBlessing"></p>
+        <p class="p-from" id="pFrom"></p>
+        <p class="p-brand">精靈的藝想世界</p>
+      </div>
+      <div class="preview-actions">
+        <button class="btn-gold" id="copyShareBtn" type="button">複製轉發文字</button>
+        <button class="btn-ghost" id="downloadBtn" type="button">下載祝福卡圖片</button>
+        <button class="btn-ghost" id="previewOpenBtn" type="button">預覽朋友打開的樣子</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="brand-small">精靈的藝想世界</span><br>
+    <a href="https://www.instagram.com/opsinja" target="_blank" rel="noopener">Instagram @opsinja</a><br>
+    聖誕快樂，慢慢來，好夢在路上。
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var BLESSINGS = [
+    {x:10,y:15,s:30,c:"gold",   t:"不用急著發光，你本來就帶著一點晨光。"},
+    {x:28,y:9, s:24,c:"tiffany",t:"累的時候，就先在葉子上休息一下。"},
+    {x:46,y:16,s:34,c:"gold",   t:"慢慢來，穩下腳步不著急，好事在路上。"},
+    {x:63,y:10,s:24,c:"rose",   t:"願你今年的努力，明年都開成花。"},
+    {x:84,y:34,s:27,c:"tiffany",t:"給自己一個新的開始，從今晚開始。"},
+    {x:15,y:38,s:26,c:"rose",   t:"願陪你走的人，一直都在身邊。"},
+    {x:35,y:32,s:36,c:"gold",   t:"好夢在路上，也在你身邊。"},
+    {x:55,y:40,s:25,c:"tiffany",t:"把日子過好每一天，就是最好的禮物。"},
+    {x:73,y:36,s:31,c:"gold",   t:"願你的心，像星星一樣安穩發亮。"},
+    {x:23,y:58,s:29,c:"tiffany",t:"新的一年，勇敢一點，也溫柔一點。"},
+    {x:47,y:60,s:24,c:"rose",   t:"一人一半光，剛剛好。聖誕快樂。"},
+    {x:67,y:57,s:33,c:"gold",   t:"願所有期待，都在對的時間抵達。"}
+  ];
+  var NOTES = [523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32];
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function $(id){ return document.getElementById(id); }
+  var sky = $("sky"), hero = $("hero"), giftBtn = $("giftBtn"), tapHint = $("tapHint"),
+      goStars = $("goStars"), forName = $("forName"),
+      textEl = $("blessingText"), countEl = $("count"), dotsEl = $("dots"),
+      copyBtn = $("copyBtn"), finale = $("finale"), blessingFor = $("blessingFor"),
+      toInput = $("toInput"), fromInput = $("fromInput"), pickText = $("pickText"),
+      makerStatus = $("makerStatus"), previewWrap = $("previewWrap");
+
+  /* personalised opening from ?to= / ?from= */
+  var params = new URLSearchParams(window.location.search);
+  var toName = clean(params.get("to")), fromName = clean(params.get("from"));
+  function clean(v){ return (v || "").replace(/\s+/g," ").trim().slice(0,12); }
+
+  var opened = false, lit = 0, current = "", soundOn = true, audioCtx = null;
+  var pickIdx = Math.floor(Math.random() * BLESSINGS.length);
+  var made = null; /* {to, from, blessing} */
+
+  function applyNames(){
+    forName.textContent = toName ? toName + "，" : "";
+    blessingFor.textContent = toName ? "給 " + toName + " 的祝福" : "";
+    document.title = toName
+      ? "給" + toName + "的聖誕驚喜｜點一下星星吧"
+      : "我為你準備了一份聖誕驚喜｜點一下星星吧";
+  }
+  applyNames();
+  pickText.textContent = "「" + BLESSINGS[pickIdx].t + "」";
+
+  /* ---------- gentle chimes ---------- */
+  function chime(freq, delay, vol){
+    if (!soundOn) return;
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t0 = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, t0);
+      gain.gain.linearRampToValueAtTime(vol || .16, t0 + .02);
+      gain.gain.exponentialRampToValueAtTime(.0001, t0 + 1.15);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t0); osc.stop(t0 + 1.2);
+    }catch(e){}
+  }
+  $("soundToggle").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "♪ 聲音開" : "♪ 聲音關";
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) chime(880, 0, .12);
+  });
+
+  /* ---------- opening the gift ---------- */
+  function burst(container, cx, cy, n, colors, spread){
+    if (reduced) return;
+    for (var k = 0; k < n; k++){
+      var s = document.createElement("span");
+      s.className = container === hero ? "hero-spark" : "spark";
+      var a = (Math.PI * 2 * k) / n + Math.random() * .6;
+      var dist = spread * (.55 + Math.random() * .75);
+      s.style.setProperty("--dx", Math.cos(a) * dist + "px");
+      s.style.setProperty("--dy", (Math.sin(a) * dist - spread * .35) + "px");
+      s.style.left = cx; s.style.top = cy;
+      s.style.background = colors[k % colors.length];
+      container.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1150); })(s);
+    }
+  }
+  function openGift(scroll){
+    if (opened) return;
+    opened = true;
+    giftBtn.classList.add("opened");
+    giftBtn.setAttribute("aria-label", "禮物盒已經拆開了");
+    tapHint.style.display = "none";
+    goStars.classList.add("show");
+    sky.classList.add("unlocked");
+    textEl.textContent = "星星醒了，點一顆，看看它想跟你說什麼。";
+    [523.25,659.25,783.99,1046.5,1318.51].forEach(function(f,i){ chime(f, i * .11, .15); });
+    var r = giftBtn.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    burst(hero, (r.left - hr.left + r.width / 2) + "px",
+          (r.top - hr.top + r.height * .38) + "px", 26,
+          ["#ffe6ab","#7fd8cf","#f0a6b8","#ffffff"], 150);
+    setTimeout(shootStar, 700);
+    if (scroll !== false){
+      setTimeout(function(){
+        $("skyHead").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+      }, reduced ? 60 : 1050);
+    }
+  }
+  giftBtn.addEventListener("click", function(){ openGift(true); });
+  goStars.addEventListener("click", function(){
+    $("skyHead").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  });
+
+  /* ---------- star sky ---------- */
+  for (var i = 0; i < 110; i++){
+    var d = document.createElement("span");
+    d.className = "bgstar";
+    var sz = Math.random() < .85 ? 2 : 3;
+    d.style.width = d.style.height = sz + "px";
+    d.style.left = (Math.random() * 100) + "%";
+    d.style.top = (Math.random() * 74) + "%";
+    d.style.animationDelay = (Math.random() * 3.4) + "s";
+    sky.appendChild(d);
+  }
+  BLESSINGS.forEach(function(){ dotsEl.appendChild(document.createElement("i")); });
+  var STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61.8 37.6 L97.6 38.2 L69.1 59.9 L79.4 94.1 L50 74 L20.6 94.1 L30.9 59.9 L2.4 38.2 L38.2 37.6 Z"/></svg>';
+  var SPARK_COLORS = {gold:"#ffe6ab", tiffany:"#a9ece5", rose:"#f6c3d0"};
+
+  BLESSINGS.forEach(function(b, idx){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "star c-" + b.c;
+    btn.style.left = b.x + "%";
+    btn.style.top = b.y + "%";
+    var size = Math.max(46, b.s + 18);
+    btn.style.width = btn.style.height = size + "px";
+    btn.style.margin = (-size / 2) + "px 0 0 " + (-size / 2) + "px";
+    btn.setAttribute("aria-label", "點亮第 " + (idx + 1) + " 顆星，看一句祝福");
+    btn.innerHTML = '<span class="ring"></span>' + STAR;
+    btn.addEventListener("click", function(){
+      if (!opened){
+        textEl.textContent = "先拆開上面的禮物盒，星星就會醒來喔。";
+        hero.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+        return;
+      }
+      var first = !btn.classList.contains("lit");
+      if (first){
+        btn.classList.add("lit");
+        lit++;
+        dotsEl.children[idx].classList.add("on");
+      }
+      btn.classList.remove("burst"); void btn.offsetWidth; btn.classList.add("burst");
+      burst(sky, b.x + "%", b.y + "%", 9, [SPARK_COLORS[b.c], "#ffffff"], 52);
+      chime(NOTES[idx], 0, .17);
+      current = b.t;
+      textEl.textContent = b.t;
+      textEl.classList.remove("pop"); void textEl.offsetWidth; textEl.classList.add("pop");
+      copyBtn.hidden = false;
+      copyBtn.textContent = "複製這句祝福";
+      countEl.textContent = lit >= BLESSINGS.length
+        ? "12 顆星全點亮了"
+        : "已點亮 " + lit + " / " + BLESSINGS.length + " 顆星";
+      if (lit >= BLESSINGS.length && first) celebrate();
+    });
+    sky.appendChild(btn);
+  });
+
+  function celebrate(){
+    finale.textContent = (toName ? toName + "，" : "") +
+      "今晚的星星都為你亮起來了。願你的日子像星星遇見夜空，慢慢亮起來。聖誕快樂。";
+    finale.classList.add("show");
+    [523.25,659.25,783.99,1046.5,783.99,1046.5,1318.51,1567.98].forEach(function(f,i){
+      chime(f, i * .13, .14);
+    });
+    shootStar();
+    var rounds = 0;
+    var iv = setInterval(function(){
+      burst(sky, (12 + Math.random() * 76) + "%", (10 + Math.random() * 42) + "%", 16,
+            ["#ffe6ab","#7fd8cf","#f0a6b8","#ffffff"], 86);
+      if (++rounds >= 5) clearInterval(iv);
+    }, 420);
+  }
+
+  function copyText(payload, btn, doneLabel){
+    function done(){ if (btn) btn.textContent = doneLabel; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = payload; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ if (btn) btn.textContent = "複製失敗，長按文字也可以複製"; }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(payload).then(done, fallback);
+    } else fallback();
+  }
+  copyBtn.addEventListener("click", function(){
+    copyText(current + "\n— 聖誕快樂", copyBtn, "已複製，傳給想祝福的人吧");
+  });
+
+  /* shooting stars */
+  var shoot = $("shoot");
+  function shootStar(){
+    if (reduced) return;
+    shoot.style.left = (52 + Math.random() * 36) + "%";
+    shoot.style.top = (4 + Math.random() * 16) + "%";
+    shoot.classList.remove("go"); void shoot.offsetWidth; shoot.classList.add("go");
+  }
+  setInterval(function(){ if (opened && Math.random() < .55) shootStar(); }, 9000);
+
+  /* ---------- make one for a friend ---------- */
+  $("shuffleBtn").addEventListener("click", function(){
+    var next;
+    do{ next = Math.floor(Math.random() * BLESSINGS.length); } while (next === pickIdx);
+    pickIdx = next;
+    pickText.textContent = "「" + BLESSINGS[pickIdx].t + "」";
+    pickText.classList.remove("pop"); void pickText.offsetWidth; pickText.classList.add("pop");
+    chime(1046.5, 0, .1);
+  });
+
+  $("makeBtn").addEventListener("click", function(){
+    var to = clean(toInput.value), from = clean(fromInput.value);
+    if (!to){
+      makerStatus.textContent = "先寫朋友的名字，這份祝福才會專屬他喔。";
+      toInput.classList.remove("shake"); void toInput.offsetWidth; toInput.classList.add("shake");
+      toInput.focus();
+      return;
+    }
+    made = {to: to, from: from, blessing: BLESSINGS[pickIdx].t};
+    $("pTo").textContent = "給 " + to;
+    $("pBlessing").textContent = "「" + made.blessing + "」";
+    $("pFrom").textContent = from ? "— " + from + "，聖誕快樂" : "— 聖誕快樂";
+    previewWrap.classList.add("show");
+    makerStatus.textContent = "做好了，這是給 " + to + " 的專屬祝福。複製文字或下載圖片，傳給他吧。";
+    chime(783.99, 0, .13); chime(1046.5, .12, .13); chime(1318.51, .24, .13);
+    /* put the names in the address so this page itself becomes the friend's page */
+    try{
+      var q = "?to=" + encodeURIComponent(to) + (from ? "&from=" + encodeURIComponent(from) : "");
+      window.history.replaceState(null, "", q);
+    }catch(e){}
+    setTimeout(function(){
+      previewWrap.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    }, 120);
+  });
+
+  $("copyShareBtn").addEventListener("click", function(){
+    if (!made) return;
+    var payload = made.to + "，我為你準備了一份聖誕驚喜，點一下星星吧。\n「" +
+      made.blessing + "」\n— " + (made.from ? made.from + "，" : "") + "聖誕快樂";
+    copyText(payload, this, "已複製，貼給朋友吧");
+    makerStatus.textContent = "轉發文字複製好了，貼到 LINE 或訊息裡傳給 " + made.to + "。";
+  });
+
+  $("previewOpenBtn").addEventListener("click", function(){
+    if (!made) return;
+    toName = made.to; fromName = made.from;
+    applyNames();
+    opened = false;
+    giftBtn.classList.remove("opened");
+    giftBtn.setAttribute("aria-label", "點一下禮物盒，拆開聖誕驚喜");
+    tapHint.style.display = "";
+    goStars.classList.remove("show");
+    hero.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    makerStatus.textContent = "這就是 " + made.to + " 打開時看到的樣子，點禮物盒試試。";
+  });
+
+  /* downloadable blessing card */
+  $("downloadBtn").addEventListener("click", function(){
+    if (!made) return;
+    var W = 1080, H = 1350, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#081733"); grad.addColorStop(.62, "#0d2650"); grad.addColorStop(1, "#0a1f3e");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    var glow = ctx.createRadialGradient(W * .85, 0, 0, W * .85, 0, W * .8);
+    glow.addColorStop(0, "rgba(33,69,126,.9)"); glow.addColorStop(1, "rgba(33,69,126,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    /* stars (seeded so the card looks composed) */
+    var seed = 7;
+    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var starColors = ["#ffffff", "#ffe6ab", "#a9ece5", "#f6c3d0"];
+    for (var i = 0; i < 150; i++){
+      ctx.globalAlpha = .35 + rnd() * .65;
+      ctx.fillStyle = starColors[i % starColors.length];
+      ctx.beginPath();
+      ctx.arc(rnd() * W, rnd() * H * .8, 1.6 + rnd() * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    /* a few big gold stars */
+    function bigStar(cx, cy, r, color){
+      ctx.fillStyle = color;
+      ctx.shadowColor = color; ctx.shadowBlur = 26;
+      ctx.beginPath();
+      for (var k = 0; k < 10; k++){
+        var ang = -Math.PI / 2 + k * Math.PI / 5;
+        var rad = k % 2 === 0 ? r : r * .45;
+        var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    bigStar(150, 240, 34, "#f2c96d"); bigStar(910, 420, 26, "#7fd8cf");
+    bigStar(220, 560, 22, "#f0a6b8"); bigStar(860, 760, 30, "#f2c96d");
+    bigStar(140, 900, 24, "#7fd8cf");
+    /* moon */
+    var moon = ctx.createRadialGradient(W - 190, 170, 10, W - 170, 190, 90);
+    moon.addColorStop(0, "#fff8e0"); moon.addColorStop(1, "#f2d894");
+    ctx.fillStyle = moon; ctx.shadowColor = "rgba(242,217,148,.8)"; ctx.shadowBlur = 60;
+    ctx.beginPath(); ctx.arc(W - 170, 190, 62, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    /* hills + tree */
+    ctx.fillStyle = "#0e2a52";
+    ctx.beginPath(); ctx.moveTo(0, 1180);
+    ctx.quadraticCurveTo(300, 1090, 560, 1150);
+    ctx.quadraticCurveTo(820, 1200, W, 1140);
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#14524c";
+    [[880,1030,150],[862,1100,186],[844,1176,222]].forEach(function(t){
+      ctx.beginPath();
+      ctx.moveTo(t[0] + t[2] / 2, t[1]);
+      ctx.lineTo(t[0] + t[2], t[1] + 110);
+      ctx.lineTo(t[0], t[1] + 110);
+      ctx.closePath(); ctx.fill();
+    });
+    bigStar(955, 1006, 26, "#ffe6ab");
+    /* text */
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe6ab";
+    ctx.font = "900 84px 'Noto Serif TC', serif";
+    ctx.fillText("給 " + made.to, W / 2, 380);
+    ctx.fillStyle = "#b7c3da";
+    ctx.font = "500 40px 'Noto Sans TC', sans-serif";
+    ctx.fillText("我為你準備了一份聖誕驚喜，點一下星星吧。", W / 2, 462);
+    ctx.fillStyle = "#f6efdc";
+    ctx.font = "700 58px 'Noto Serif TC', serif";
+    wrapText(ctx, "「" + made.blessing + "」", W / 2, 640, W - 220, 92);
+    ctx.fillStyle = "#b7c3da";
+    ctx.font = "500 42px 'Noto Sans TC', sans-serif";
+    ctx.fillText(made.from ? "— " + made.from + "，聖誕快樂" : "— 聖誕快樂", W / 2, 1010);
+    ctx.fillStyle = "rgba(183,195,218,.8)";
+    ctx.font = "500 30px 'Noto Sans TC', sans-serif";
+    ctx.fillText("精 靈 的 藝 想 世 界", W / 2, H - 56);
+
+    function wrapText(c, text, x, y, maxW, lh){
+      var line = "", yy = y;
+      for (var i = 0; i < text.length; i++){
+        var test = line + text[i];
+        if (c.measureText(test).width > maxW && line){
+          c.fillText(line, x, yy); line = text[i]; yy += lh;
+        } else line = test;
+      }
+      if (line) c.fillText(line, x, yy);
+    }
+
+    var btn = this;
+    function save(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "聖誕祝福-" + made.to + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      btn.textContent = "已下載，傳給朋友吧";
+      makerStatus.textContent = "祝福卡圖片下載好了，傳給 " + made.to + " 吧。";
+    }
+    if (cv.toBlob) cv.toBlob(save, "image/png");
+    else{
+      var a2 = document.createElement("a");
+      a2.href = cv.toDataURL("image/png");
+      a2.download = "聖誕祝福-" + made.to + ".png";
+      document.body.appendChild(a2); a2.click(); a2.remove();
+    }
+  });
+
+  /* ---------- snow ---------- */
+  if (!reduced){
+    var cv = $("snow"), ctx = cv.getContext("2d"), flakes = [];
+    function resize(){
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      var n = Math.min(120, Math.floor(window.innerWidth / 9));
+      flakes = [];
+      for (var j = 0; j < n; j++) flakes.push({
+        x: Math.random() * cv.width, y: Math.random() * cv.height,
+        r: .8 + Math.random() * 2.2, v: .35 + Math.random() * .9,
+        sway: Math.random() * Math.PI * 2, o: .3 + Math.random() * .55
+      });
+    }
+    resize(); window.addEventListener("resize", resize);
+    (function tick(){
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#ffffff";
+      flakes.forEach(function(f){
+        f.y += f.v; f.sway += .012; f.x += Math.sin(f.sway) * .45;
+        if (f.y > cv.height + 4){ f.y = -4; f.x = Math.random() * cv.width; }
+        ctx.globalAlpha = f.o;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
