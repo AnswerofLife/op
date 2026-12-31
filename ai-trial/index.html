@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 員工試上報名</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; background:#0f172a; color:#f8fafc; }
+  main { max-width:640px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:clamp(28px,6vw,44px); line-height:1.35; margin:0 0 16px; }
+  .sub { color:#cbd5e1; font-size:18px; line-height:1.7; margin-bottom:32px; }
+  .session { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:20px; margin-bottom:28px; font-size:20px; }
+  label { display:block; margin:20px 0 8px; font-weight:700; }
+  input[type=text], input[type=tel], input[type=email] { width:100%; padding:14px 16px; border-radius:12px; border:2px solid #334155; background:#fff; color:#0f172a; font-size:17px; }
+  input.error { border-color:#f87171; outline:3px solid rgba(248,113,113,.35); }
+  .hint { display:none; color:#fca5a5; font-size:20px; font-weight:800; margin-top:8px; }
+  .consent { display:flex; gap:12px; align-items:flex-start; margin-top:24px; line-height:1.6; color:#e2e8f0; }
+  .consent input { width:22px; height:22px; margin-top:2px; flex:none; }
+  button { width:100%; margin-top:32px; padding:18px; border:0; border-radius:999px; background:#06c755; color:#fff; font-size:22px; font-weight:800; cursor:pointer; }
+  .note { color:#cbd5e1; line-height:1.7; margin-top:24px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>發兩個月的薪水，頂人類員工做半年？先來試上看看。</h1>
+  <p class="sub">填好資料，按「報名完成」會跳到 LINE，訊息已幫你寫好，按送出就完成報名。</p>
+  <div class="session">試上場次<br><strong>2027-01-10（日）晚上 7:00</strong></div>
+  <form id="form" novalidate>
+    <label for="name">姓名</label>
+    <input id="name" type="text" autocomplete="name" required>
+    <div class="hint" data-hint="name">請填姓名</div>
+    <label for="phone">電話</label>
+    <input id="phone" type="tel" autocomplete="tel" required>
+    <div class="hint" data-hint="phone">請填電話</div>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <div class="hint" data-hint="email">請填 Email</div>
+    <label for="company">公司名稱</label>
+    <input id="company" type="text" autocomplete="organization" required>
+    <div class="hint" data-hint="company">請填公司名稱</div>
+    <div class="consent">
+      <input id="consent" type="checkbox" required>
+      <label for="consent" style="margin:0;font-weight:400">我同意提供以上資料，用於本次試上報名聯繫與提醒。</label>
+    </div>
+    <div class="hint" data-hint="consent">請勾選同意</div>
+    <button type="submit">報名完成</button>
+  </form>
+  <p class="note">時間不湊巧也能留言，LINE 小編幫你安排顧問聊聊。</p>
+</main>
+<script>
+  const SESSION = "2027/1/10 晚上 7:00";
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const fields = ["name", "phone", "email", "company"];
+    let firstBad = null;
+    fields.forEach(function (id) {
+      const el = document.getElementById(id);
+      const bad = !el.value.trim();
+      el.classList.toggle("error", bad);
+      document.querySelector('[data-hint="' + id + '"]').style.display = bad ? "block" : "none";
+      if (bad && !firstBad) firstBad = el;
+    });
+    const consent = document.getElementById("consent");
+    document.querySelector('[data-hint="consent"]').style.display = consent.checked ? "none" : "block";
+    if (!consent.checked && !firstBad) firstBad = consent;
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+      firstBad.focus();
+      return;
+    }
+    const msg = [
+      "我要報名 AI 員工試上",
+      "姓名：" + document.getElementById("name").value.trim(),
+      "Email：" + document.getElementById("email").value.trim(),
+      "公司名稱：" + document.getElementById("company").value.trim(),
+      "電話：" + document.getElementById("phone").value.trim(),
+      "場次：" + SESSION
+    ].join("\n");
+    location.href = "https://line.me/R/oaMessage/@988scppf/?" + encodeURIComponent(msg);
+  });
+</script>
+</body>
+</html>
