@@ -1,72 +1,314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Play 封閉測試員招募｜天氣小工具</title>
-<meta name="description" content="招募 Google Play 封閉測試員，搶先體驗無廣告桌面天氣小工具。">
-<meta property="og:title" content="Google Play 封閉測試員招募">
-<meta property="og:description" content="無廣告桌面天氣看板，封測期間搶先體驗。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Google Play 封閉測試員招募中：搶先體驗天氣小工具－無廣告桌面看板，尚未公開上架。">
+<meta property="og:title" content="Google Play 封測員招募｜天氣小工具">
+<meta property="og:description" content="解鎖看一眼，天氣就看完了。封測招募中，用 LINE 傳 Gmail 報名。">
+<meta property="og:image" content="assets/board.svg">
+<link rel="icon" href="assets/icon.svg">
+<title>Google Play 封測員招募｜天氣小工具－無廣告桌面看板</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#0b3b4f,#0e7490 55%,#7dd3fc);color:#0f172a}
-.wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
-.hero{text-align:center;color:#fff;padding:24px 6px 8px}
-.badge{display:inline-block;background:#facc15;color:#713f12;font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
-h1{font-size:34px;line-height:1.25;margin:16px 0 10px}
-.sub{font-size:17px;line-height:1.6;opacity:.95}
-.cta{display:block;margin:22px auto 6px;max-width:420px;background:#06c755;color:#fff;text-align:center;font-size:20px;font-weight:800;text-decoration:none;padding:16px 20px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.cta small{display:block;font-size:13px;font-weight:500;margin-top:4px;opacity:.95}
-.card{background:#fff;border-radius:20px;padding:22px 20px;margin-top:18px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.card h2{margin:0 0 12px;font-size:20px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feat div{background:#f0f9ff;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
-.feat b{display:block;font-size:16px;margin-bottom:2px}
-ol,ul{margin:0;padding-left:22px;line-height:1.9;font-size:16px}
-.note{background:#fef9c3;border-radius:14px;padding:14px 16px;line-height:1.7;font-size:15px}
-.mail{display:block;text-align:center;margin-top:14px;color:#0369a1;font-weight:700;text-decoration:none;font-size:16px;word-break:break-all}
-footer{text-align:center;color:#e0f2fe;font-size:13px;margin-top:26px;line-height:1.7}
-@media(max-width:420px){h1{font-size:29px}.feat{grid-template-columns:1fr}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#0a2a5e;--bg2:#071c40;--ink:#fff;--mut:#bcd4f5;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);--sun:#ffc53d;--sky:#5eb2ff;--orange:#ff9a3d;--radius:22px}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:linear-gradient(180deg,#123f83 0,#0a2a5e 420px,var(--bg2) 100%);color:var(--ink);line-height:1.65;padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:34px 0 10px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;color:#eaf3ff}
+.badge b{color:var(--sun)}
+h1{font-size:clamp(36px,9vw,64px);line-height:1.15;margin:18px 0 10px;letter-spacing:.01em}
+h1 .hl{color:var(--sun)}
+.sub{font-size:clamp(17px,4.5vw,22px);color:var(--mut);margin:0 auto;max-width:640px}
+.points{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 6px;padding:0;list-style:none}
+.points li{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.hero-shot{width:min(400px,100%);margin:22px auto 0;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
+.caption{text-align:center;color:var(--mut);font-size:14px;margin:12px 0 0}
+section{padding:52px 0 6px}
+h2{font-size:clamp(26px,6vw,38px);line-height:1.3;margin:0 0 8px}
+.lead{color:var(--mut);font-size:17px;margin:0 0 22px;max-width:680px}
+/* widget switcher */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:16px;font-family:inherit;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:#fff;color:#0a2a5e;font-weight:700}
+.panel{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.panel{grid-template-columns:340px 1fr}.hero-grid{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:center;text-align:left}.hero .points{justify-content:flex-start}.hero .sub{margin:0}.hero-shot{margin-top:0}}
+.panel .shot{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4);max-width:340px;width:100%;margin:0 auto}
+.panel h3{font-size:24px;margin:0 0 6px}
+.panel p{color:var(--mut);margin:0 0 12px}
+.panel ul{margin:0;padding-left:20px;color:#eaf3ff}
+.panel li{margin:4px 0}
+[hidden]{display:none!important}
+/* feature rows */
+.rows{display:grid;gap:14px}
+@media(min-width:760px){.rows{grid-template-columns:1fr 1fr}}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.row h3{margin:0 0 6px;font-size:20px}
+.row p{margin:0;color:var(--mut)}
+.row .big{font-size:34px;font-weight:800;line-height:1.2}
+.row .big .up{color:var(--orange)}.row .big .dn{color:var(--sky)}
+/* hourly */
+.hourly-shot{max-width:340px;margin:0 auto;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+/* color demo */
+.demo{background:linear-gradient(160deg,#7db9e8,#cfe8d8 55%,#f6e3b4);border-radius:var(--radius);padding:26px 18px;color:#123}
+.demo-widget{border-radius:20px;padding:20px;color:#fff;transition:background .2s;max-width:460px;margin:0 auto}
+.demo-widget .time{font-size:44px;font-weight:300;line-height:1.1}
+.demo-widget .temp{font-size:30px;font-weight:700}
+.demo-widget .meta{opacity:.9;font-size:15px}
+.controls{display:grid;gap:14px;max-width:460px;margin:20px auto 0;background:rgba(255,255,255,.85);border-radius:16px;padding:16px 18px}
+.controls label{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.swatches{display:flex;gap:10px}
+.swatch{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:#0a2a5e}
+input[type=range]{width:170px;height:36px;accent-color:#0a5ec2}
+/* barcode */
+.barcode-card{background:#fff;color:#111;border-radius:var(--radius);padding:26px 22px;text-align:center;max-width:520px}
+.barcode{height:84px;margin:6px auto 8px;max-width:380px;background:repeating-linear-gradient(90deg,#111 0 3px,#fff 3px 6px,#111 6px 7px,#fff 7px 12px,#111 12px 16px,#fff 16px 19px,#111 19px 20px,#fff 20px 25px)}
+.barcode-card .code{font-size:22px;font-weight:700;letter-spacing:.08em}
+.split{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.split{grid-template-columns:1fr 1fr}}
+/* privacy */
+.privacy{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.privacy ul{margin:0;padding-left:20px;color:#eaf3ff}
+.privacy li{margin:7px 0}
+.privacy p{color:var(--mut);margin:14px 0 0;font-size:15px}
+footer{padding:44px 0 10px;text-align:center;color:var(--mut);font-size:14px}
+footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
+/* single sticky CTA */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(6,24,54,.88);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cta-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.cta-text{flex:1;min-width:0}
+.cta-text b{display:block;font-size:16px;line-height:1.35}
+.cta-text span{color:var(--mut);font-size:13px}
+.cta-btn{flex:none;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0a2a5e;font-weight:800;font-size:17px;text-decoration:none;border-radius:14px;padding:13px 22px;min-height:52px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.cta-btn:active{transform:translateY(1px)}
+.cta-btn svg{flex:none}
+@media(max-width:520px){.cta-text{display:none}.cta-btn{flex:1;justify-content:center;padding:13px 16px;font-size:16px}}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#06c755;color:#fff;font-weight:800;font-size:19px;text-decoration:none;border-radius:16px;padding:16px 26px;margin-top:22px;box-shadow:0 10px 28px rgba(0,0,0,.35);min-height:56px}
+.hero-cta small{display:block;font-size:13px;font-weight:500;opacity:.95}
+.recruit{background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.recruit ol{margin:0;padding-left:22px;color:#eaf3ff;line-height:1.9}
+.recruit .note{background:rgba(255,197,61,.16);border:1px solid rgba(255,197,61,.45);border-radius:14px;padding:14px 16px;margin-top:16px;line-height:1.75}
+.cta-btn{background:#06c755!important;color:#fff!important}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <span class="badge">Google Play 封閉測試招募中</span>
-    <h1>天氣小工具<br>封測員招募</h1>
-    <p class="sub">無廣告桌面看板，搶先體驗。<br>天氣、一週預報、手電筒、鬧鐘、載具條碼，一個小工具搞定。</p>
-    <a class="cta" href="https://line.me/R/oaMessage/@988scppf/?%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC%0AGmail%EF%BC%9A%0A%E6%83%B3%E6%B8%AC%EF%BC%9A%E5%A4%A9%E6%B0%A3%20/%20%E7%AD%86%E8%A8%98%20/%20%E5%85%A9%E6%94%AF">用 LINE 報名封測<small>點下去會預填訊息，補上你的 Gmail 就能送出</small></a>
-  </div>
+<main class="wrap">
 
-  <div class="card">
-    <h2>這支 App 有什麼</h2>
-    <div class="feat">
-      <div><b>桌面看板 4×5</b>天氣與資訊一目了然</div>
-      <div><b>精巧版 4×1</b>兩格／三格自由選</div>
-      <div><b>一週預報</b>出門前先看天氣</div>
-      <div><b>手電筒・鬧鐘</b>常用工具快速開</div>
-      <div><b>載具條碼</b>結帳掃碼更方便</div>
-      <div><b>富泰新聞導流</b>順手看最新新聞</div>
+  <!-- 首屏：5 秒看懂 -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><b>Google Play 封測招募中</b> 尚未公開上架</span>
+        <h1>解鎖看一眼，<br>天氣就<span class="hl">看完了</span></h1>
+        <p class="sub">天氣小工具把時間、天氣、一週預報、富泰新聞和電子發票載具條碼放在桌面上——不用開 App、沒有廣告、不會跳出來干擾你解鎖。</p>
+        <ul class="points">
+          <li>無廣告</li><li>不干擾鎖定畫面</li><li>三種尺寸任選</li><li>顏色透明自己調</li>
+        </ul>
+        <a class="hero-cta" href="https://line.me/R/oaMessage/@988scppf/?%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC%0AGmail%EF%BC%9A%0A%E6%83%B3%E6%B8%AC%EF%BC%9A%E5%A4%A9%E6%B0%A3%20/%20%E7%AD%86%E8%A8%98%20/%20%E5%85%A9%E6%94%AF"><span>用 LINE 報名封測<small>點下去預填訊息，補上你的 Gmail 就能送出</small></span></a>
+      </div>
+      <figure style="margin:0">
+        <img class="hero-shot" src="assets/board.svg" alt="天氣看板 4×5 真實畫面：大時鐘、21 度毛毛雨、高低溫、載具條碼與紫外線、風速、濕度、降雨機率四卡">
+        <figcaption class="caption">天氣看板 4×5 實際畫面</figcaption>
+      </figure>
     </div>
-  </div>
+  </header>
 
-  <div class="card">
-    <h2>封測怎麼進行</h2>
-    <ol>
-      <li>按上方按鈕，用 LINE 傳你的 <b>Gmail</b> 給我們</li>
-      <li>我們把你加入封閉測試名單，寄測試連結給你</li>
-      <li>用你自己的手機點連結，從 Google Play 下載</li>
-      <li>連續使用 <b>14 天</b>，期間回報使用感受</li>
-    </ol>
-  </div>
+  <!-- 三種小工具 -->
+  <section aria-labelledby="widgets-h">
+    <h2 id="widgets-h">三種小工具，桌面怎麼放都行</h2>
+    <p class="lead">從一行精巧版到整面看板，依你桌面剩多少位置挑。點下面切換看實際畫面。</p>
+    <div class="tabs" role="tablist" aria-label="小工具種類">
+      <button class="tab" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="true">看板 4×5</button>
+      <button class="tab" role="tab" id="tab-c3" aria-controls="panel-c3" aria-selected="false">精巧三格 4×1</button>
+      <button class="tab" role="tab" id="tab-c2" aria-controls="panel-c2" aria-selected="false">精巧兩格 4×1</button>
+    </div>
 
-  <div class="card">
-    <h2>封測員福利</h2>
-    <div class="note">上線後如果收費，封閉測試員<b>免費使用</b>。<br>願意的話，也可以同時測試另一支「我的筆記」App。</div>
-    <p style="line-height:1.8">不用 LINE 也沒關係，直接寄 Email 報名，寫上你的 Gmail 和想測哪一支（天氣／筆記／兩支）：</p>
-    <a class="mail" href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC">opsindy2021b@gmail.com</a>
-  </div>
+    <div class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+      <img class="shot" src="assets/board.svg" alt="天氣看板 4×5 截圖">
+      <div>
+        <h3>天氣看板 4×5</h3>
+        <p>資訊最完整的一款，適合當桌面主畫面。</p>
+        <ul>
+          <li>大時鐘＋日期，點時間開鬧鐘，旁邊有獨立倒數計時</li>
+          <li>目前溫度、高低溫（橘 ↑ 藍 ↓）、體感、比昨天升降幾度</li>
+          <li>中間放電子發票載具條碼，結帳直接出示</li>
+          <li>底部四卡：紫外線、風速、濕度、降雨機率</li>
+          <li>新聞、手電筒、錄音（開啟系統錄音機）、設定捷徑一排排好</li>
+        </ul>
+      </div>
+    </div>
 
-  <footer>本頁為封閉測試招募，App 尚未公開上架。<br>報名資料僅用於加入 Google Play 封閉測試名單。</footer>
+    <div class="panel" id="panel-c3" role="tabpanel" aria-labelledby="tab-c3" hidden>
+      <img class="shot" src="assets/compact3.svg" alt="天氣精巧版三格 4×1 截圖">
+      <div>
+        <h3>天氣精巧版 4×1（三格）</h3>
+        <p>一行搞定，第三格你說了算。</p>
+        <ul>
+          <li>第一格時間、第二格目前天氣</li>
+          <li>第三格自選：明天天氣／富泰新聞／手電筒／錄音（開啟系統錄音機）／設定</li>
+          <li>桌面再擠也放得下</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-c2" role="tabpanel" aria-labelledby="tab-c2" hidden>
+      <img class="shot" src="assets/compact2.svg" alt="天氣精巧版兩格 4×1 截圖">
+      <div>
+        <h3>天氣精巧版 4×1（兩格）</h3>
+        <p>最簡潔的一款，只留最重要的兩件事。</p>
+        <ul>
+          <li>時間＋目前天氣，一眼看完</li>
+          <li>適合喜歡乾淨桌面的人</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 每小時曲線 -->
+  <section aria-labelledby="hourly-h">
+    <div class="split">
+      <div>
+        <h2 id="hourly-h">點一下天氣，看整天怎麼變</h2>
+        <p class="lead">點小工具上的天氣就進細項頁：24 小時每小時溫度曲線，點明天、後天等日期直接切換那一天的曲線；一週預報每天都有紫外線、風速、濕度與降雨機率。出門前決定要不要帶傘、穿多厚，一頁看完。</p>
+      </div>
+      <img class="hourly-shot" src="assets/hourly.svg" alt="每小時溫度曲線與一週預報實際畫面">
+    </div>
+  </section>
+
+  <!-- 富泰新聞 + 捷徑 -->
+  <section aria-labelledby="news-h">
+    <h2 id="news-h">富泰新聞，有新文章才提醒你</h2>
+    <p class="lead">內建富泰新聞網入口與新聞通知：每小時或每天早上 8 點檢查一次，只通知新文章，半夜不跳通知吵人，設定頁隨時可關。</p>
+    <div class="rows">
+      <div class="row"><h3>富泰新聞</h3><p>點新聞圖示直達富泰新聞網；新文章通知不重複、半夜的文章早上再補推。</p></div>
+      <div class="row"><h3>手電筒・錄音</h3><p>桌面一按就開。錄音會開啟你手機的系統錄音機，用你熟悉的錄音機錄，不用先找 App。</p></div>
+      <div class="row"><h3>鬧鐘與倒數</h3><p>點時間開系統鬧鐘，倒數計時有獨立入口；時間點擊要做什麼，設定頁可改。</p></div>
+      <div class="row"><div class="big"><span class="up">↑ 28°</span> <span class="dn">↓ 20°</span></div><p>高溫橘色、低溫藍色箭頭，加上「比昨天上升 7°」，溫差不用自己算。</p></div>
+    </div>
+  </section>
+
+  <!-- 載具條碼 -->
+  <section aria-labelledby="barcode-h">
+    <div class="split">
+      <div>
+        <h2 id="barcode-h">結帳不用翻 App，條碼就在桌面</h2>
+        <p class="lead">把電子發票載具條碼放在看板中間，號碼在設定頁自己填、自己改。超商結帳亮出桌面就能刷，存發票不漏接。</p>
+      </div>
+      <div class="barcode-card" aria-label="載具條碼示意">
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="code">/ABC1234</div>
+        <p style="margin:6px 0 0;color:#555;font-size:14px">範例號碼，實際填你自己的載具</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 顏色透明 -->
+  <section aria-labelledby="color-h">
+    <h2 id="color-h">顏色與透明度，配合你的桌面</h2>
+    <p class="lead">底色和透明度都能調，深色桌面、淺色桌布都搭得起來。先在這裡試試感覺：</p>
+    <div class="demo">
+      <div class="demo-widget" id="demoWidget">
+        <div class="time">18:57</div>
+        <div class="temp">21° 毛毛雨</div>
+        <div class="meta">↑ 28°　↓ 20°　體感 22°　降雨機率 70%</div>
+      </div>
+      <div class="controls">
+        <label>底色
+          <span class="swatches" role="group" aria-label="選擇底色">
+            <button class="swatch" data-color="10,42,94" style="background:#0a2a5e" aria-pressed="true" aria-label="深藍"></button>
+            <button class="swatch" data-color="20,20,24" style="background:#141418" aria-pressed="false" aria-label="黑色"></button>
+            <button class="swatch" data-color="0,105,92" style="background:#00695c" aria-pressed="false" aria-label="深綠"></button>
+            <button class="swatch" data-color="106,27,154" style="background:#6a1b9a" aria-pressed="false" aria-label="紫色"></button>
+            <button class="swatch" data-color="183,28,28" style="background:#b71c1c" aria-pressed="false" aria-label="紅色"></button>
+          </span>
+        </label>
+        <label>透明度 <span><input type="range" id="opacityRange" min="25" max="100" value="82" aria-label="透明度"> <b id="opacityVal">82%</b></span></label>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 封測招募 -->
+  <section aria-labelledby="recruit-h">
+    <h2 id="recruit-h">Google Play 封測員招募中</h2>
+    <p class="lead">App 尚未公開上架，現在招募封閉測試員搶先體驗。真人用自己的手機加入，幫我們把桌面看板測到順。</p>
+    <div class="recruit">
+      <ol>
+        <li>按下方按鈕，用 <b>LINE 傳你的 Gmail</b> 給我們（訊息已預填，補上 Gmail 就好）</li>
+        <li>我們把你加入封閉測試名單，寄測試連結給你</li>
+        <li>用你自己的手機點連結，從 Google Play 下載</li>
+        <li>連續使用 <b>14 天</b>，期間回報使用感受</li>
+      </ol>
+      <div class="note">封測員福利：上線後如果收費，封閉測試員<b>免費使用</b>。願意的話，也可以同時測試另一支「我的筆記」App。</div>
+      <p style="color:var(--mut)">不用 LINE 也可寄 Email 報名，寫上 Gmail 和想測哪一支（天氣／筆記／兩支）：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:700">opsindy2021b@gmail.com</a></p>
+    </div>
+  </section>
+
+  <!-- 隱私 -->
+  <section aria-labelledby="privacy-h">
+    <h2 id="privacy-h">隱私講清楚，不玩文字遊戲</h2>
+    <p class="lead">無廣告、無追蹤、不用註冊帳號。</p>
+    <div class="privacy">
+      <ul>
+        <li><b>定位</b>：經你授權後讀取位置查當地天氣，座標送至天氣資料供應商 Open-Meteo 取得預報；不存我們的伺服器、不用於廣告或追蹤，也可改手動設定地點。</li>
+        <li><b>錄音</b>：點錄音會開啟系統錄音機，本 App 不要求麥克風權限，錄音檔由系統錄音機管理。</li>
+        <li><b>設定</b>：顏色、透明度、載具條碼等設定只存在手機本機。</li>
+        <li><b>權限</b>：定位（當地天氣）、通知（新聞新文章）、網路（天氣與新聞資料），各有用途、不用就可關。</li>
+      </ul>
+      <p>天氣資料來源：Open-Meteo。隱私權政策全文將隨上架公布於富泰新聞網。</p>
+    </div>
+  </section>
+
+  <footer>
+    <img src="assets/icon.svg" alt="天氣小工具 App 圖示">
+    <div>天氣小工具－無廣告桌面看板</div>
+    <div>Google Play 封閉測試招募中・尚未公開上架</div>
+  </footer>
+</main>
+
+<!-- 單一報名按鈕 -->
+    <a class="cta-btn" href="https://line.me/R/oaMessage/@988scppf/?%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC%0AGmail%EF%BC%9A%0A%E6%83%B3%E6%B8%AC%EF%BC%9A%E5%A4%A9%E6%B0%A3%20/%20%E7%AD%86%E8%A8%98%20/%20%E5%85%A9%E6%94%AF" aria-label="用 LINE 報名 Google Play 封測"><span>用 LINE 報名封測</span></a>
+  </div>
 </div>
+
+<script>
+(function(){
+  // 小工具切換
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){
+        var on=t===tab;
+        t.setAttribute('aria-selected',on?'true':'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      });
+    });
+  });
+  // 顏色 / 透明度示範
+  var widget=document.getElementById('demoWidget');
+  var range=document.getElementById('opacityRange');
+  var val=document.getElementById('opacityVal');
+  var rgb='10,42,94';
+  function paint(){
+    widget.style.background='rgba('+rgb+','+(range.value/100)+')';
+    val.textContent=range.value+'%';
+  }
+  [].slice.call(document.querySelectorAll('.swatch')).forEach(function(s){
+    s.addEventListener('click',function(){
+      rgb=s.getAttribute('data-color');
+      document.querySelectorAll('.swatch').forEach(function(x){x.setAttribute('aria-pressed',x===s?'true':'false')});
+      paint();
+    });
+  });
+  range.addEventListener('input',paint);
+  paint();
+})();
+</script>
 </body>
 </html>
