@@ -57,6 +57,13 @@ footer{padding:110px 0 20px;text-align:center;color:#86868b;font-size:14px;line-
 .dots button{width:8px;height:8px;border-radius:999px;border:0;background:#d2d2d7;padding:0;cursor:pointer;transition:all .3s}
 .dots button.on{background:#1d1d1f;width:24px}
 .swipe-hint{color:#86868b;font-size:13px;margin-top:12px}
+.film{position:relative;width:min(380px,88%);margin:56px auto 0;aspect-ratio:9/16;max-height:640px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.18);background:#000}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:filmfade 12s infinite}
+.film img:nth-child(2){animation-delay:4s}.film img:nth-child(3){animation-delay:8s}
+@keyframes filmfade{0%{opacity:0;transform:scale(1.08)}6%{opacity:1}30%{opacity:1;transform:scale(1)}38%{opacity:0}100%{opacity:0;transform:scale(1)}}
+.film .cap{position:absolute;left:0;right:0;bottom:0;padding:56px 24px 26px;text-align:center;color:#fff;font-size:24px;font-weight:700;letter-spacing:-.01em;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;animation:filmfade 12s infinite}
+.film .cap:nth-child(5){animation-delay:4s}.film .cap:nth-child(6){animation-delay:8s}
+@media(prefers-reduced-motion:reduce){.film img,.film .cap{animation:none}.film img:first-child,.film .cap:first-of-type{opacity:1}}
 @media(max-width:759px){section{padding-top:84px}.hero{padding-top:72px}}</style></head><body><main class="wrap">
 <header class="hero"><div class="hero-grid"><div>
 <span class="badge"><b>Google Play 封測招募中</b> 尚未公開上架</span>
@@ -65,7 +72,12 @@ footer{padding:110px 0 20px;text-align:center;color:#86868b;font-size:14px;line-
 <p class="sub">上課會議邊錄邊記，整理交給 AI。背景錄音不中斷，邊聽邊拍照、錄影、畫重點；課後一鍵傳給 AI，自動整理逐字稿、摘要、重點與待辦。</p>
 <ul class="points"><li>上課／會議雙模式</li><li>背景錄音</li><li>拍照錄影畫重點</li><li>AI 自動整理</li></ul>
 <a class="hero-cta" href="#signup-form">用 LINE 報名封測<small>填表按「報名完成」跳 LINE 送出，領終身優惠碼</small></a>
-</div><figure style="margin:0"><img class="hero-shot" src="assets/recording.svg" alt="AI 筆記本錄音中實際畫面：錄音計時、停止與暫停、拍照錄影與畫重點工具列"><figcaption class="caption">錄音中實際畫面</figcaption></figure>
+</div><figure style="margin:0"><div class="film" aria-label="AI 筆記本動態介紹">
+<img src="assets/recording.svg" alt="錄音中實際畫面">
+<img src="assets/ai.svg" alt="AI 整理實際畫面">
+<img src="assets/theme-color.svg?v=20270102b" alt="設定選顏色實際畫面">
+<div class="cap">拍照錄影筆記</div><div class="cap">AI 整理一次到位</div><div class="cap">五大痛點一次解決</div>
+</div><figcaption class="caption">實際畫面・自動播放介紹</figcaption></figure>
 </div></header>
 
 
