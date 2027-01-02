@@ -47,6 +47,16 @@ footer{padding:110px 0 20px;text-align:center;color:#86868b;font-size:14px;line-
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;text-align:center}@media(min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
 .gallery figure{margin:0}.gallery img{border-radius:32px;box-shadow:0 18px 44px rgba(0,0,0,.12);width:100%}
 .gallery figcaption{margin-top:16px}.gallery b{display:block;font-size:18px}.gallery span{color:#6e6e73;font-size:14px;line-height:1.55;display:block;margin-top:4px}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:14px 6px 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel::-webkit-scrollbar{display:none}
+.carousel figure{flex:0 0 min(76%,300px);scroll-snap-align:center;margin:0}
+.carousel img{border-radius:36px;box-shadow:0 22px 50px rgba(0,0,0,.14);width:100%}
+.carousel figcaption{margin-top:18px;text-align:center}.carousel b{display:block;font-size:19px}
+.carousel span{color:#6e6e73;font-size:14px;line-height:1.55;display:block;margin-top:4px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.dots button{width:8px;height:8px;border-radius:999px;border:0;background:#d2d2d7;padding:0;cursor:pointer;transition:all .3s}
+.dots button.on{background:#1d1d1f;width:24px}
+.swipe-hint{color:#86868b;font-size:13px;margin-top:12px}
 @media(max-width:759px){section{padding-top:84px}.hero{padding-top:72px}}</style></head><body><main class="wrap">
 <header class="hero"><div class="hero-grid"><div>
 <span class="badge"><b>Google Play 封測招募中</b> 尚未公開上架</span>
@@ -57,7 +67,7 @@ footer{padding:110px 0 20px;text-align:center;color:#86868b;font-size:14px;line-
 <a class="hero-cta" href="#signup-form">用 LINE 報名封測<small>填表按「報名完成」跳 LINE 送出，領終身優惠碼</small></a>
 </div><figure style="margin:0"><img class="hero-shot" src="assets/recording.svg" alt="AI 筆記本錄音中實際畫面：錄音計時、停止與暫停、拍照錄影與畫重點工具列"><figcaption class="caption">錄音中實際畫面</figcaption></figure>
 </div></header>
-<section style="padding-top:70px"><div class="gallery" style="grid-template-columns:repeat(3,1fr)">
+<section style="padding-top:70px"><div class="carousel" data-carousel>
 <figure><img src="assets/recording.svg" alt="錄音中實際畫面"><figcaption><b>背景錄音</b><span>鎖屏切 App 都繼續錄</span></figcaption></figure>
 <figure><img src="assets/ai.svg" alt="AI 整理實際畫面"><figcaption><b>AI 整理</b><span>逐字稿摘要重點待辦</span></figcaption></figure>
 <figure><img src="assets/theme-color.svg?v=20270102b" alt="設定選顏色實際畫面"><figcaption><b>自己選顏色</b><span>設定裡點色塊就換</span></figcaption></figure>
@@ -94,7 +104,7 @@ footer{padding:110px 0 20px;text-align:center;color:#86868b;font-size:14px;line-
 <p class="lead">這是設定頁實際畫面：點一個色塊，整個 App 主色馬上換成你喜歡的顏色，語言也能自己選。</p>
 </div><img class="shot" src="assets/theme-color.svg?v=20270102b" alt="設定頁實際畫面：自己選喜歡的顏色，語言選擇與主題色色塊"></div></section>
 
-<section><h2>更多實際畫面</h2><p class="lead">設定裡可以選主題顏色、語言與儲存格式；下面有 AI 整理包說明，分享什麼、錄音格式都能自己選。</p><div class="gallery">
+<section><h2>更多實際畫面</h2><p class="lead">設定裡可以選主題顏色、語言與儲存格式；下面有 AI 整理包說明，分享什麼、錄音格式都能自己選。</p><div class="carousel" data-carousel>
 <figure><img src="assets/theme-color.svg?v=20270102b" alt="設定選顏色實際畫面：語言選擇與主題色色塊"><figcaption><b>設定裡自己選喜歡的顏色</b><span>點一個色塊，整個 App 主色馬上換，也能選語言。</span></figcaption></figure>
 <figure><img src="assets/ai-settings.svg?v=20270102b" alt="設定下方 AI 整理包實際畫面：分享錄音照片影片文字、錄音格式與 AI 整理包怎麼用"><figcaption><b>下面有 AI</b><span>設定往下滑有「AI 整理包怎麼用」，分享內容與格式自己勾。</span></figcaption></figure>
 <figure><img src="assets/format.svg?v=20270102b" alt="儲存格式設定實際畫面：M4A MP3 WAV 與錄音分享預設"><figcaption><b>錄音格式自己選</b><span>M4A、MP3、WAV 預設格式與分享預設都能設定。</span></figcaption></figure>
@@ -174,4 +184,20 @@ function fb(){var ta=document.createElement('textarea');ta.value=t;document.body
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText(b.getAttribute('data-copy'),b)})});
 document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventListener('click',function(){copyText(document.getElementById(b.getAttribute('data-copy-target')).textContent,b)})});
 })();
+</script><script>
+document.querySelectorAll('[data-carousel]').forEach(function(c){
+var figs=c.children,dots=document.createElement('div');dots.className='dots';
+for(var i=0;i<figs.length;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','第'+(i+1)+'張');
+b.onclick=function(){go(i)};dots.appendChild(b)})(i)}
+c.after(dots);
+var hint=document.createElement('div');hint.className='swipe-hint';hint.textContent='← 手滑看更多 →';dots.after(hint);
+function idx(){var mid=c.scrollLeft+c.clientWidth/2,best=0,bd=1e9;
+for(var i=0;i<figs.length;i++){var d=Math.abs(figs[i].offsetLeft+figs[i].clientWidth/2-mid);if(d<bd){bd=d;best=i}}return best}
+function paint(){var n=idx();for(var i=0;i<dots.children.length;i++)dots.children[i].className=i===n?'on':''}
+function go(i){c.scrollTo({left:figs[i].offsetLeft-(c.clientWidth-figs[i].clientWidth)/2,behavior:'smooth'})}
+c.addEventListener('scroll',function(){requestAnimationFrame(paint)},{passive:true});paint();
+var paused=false,timer=setInterval(function(){if(!paused&&!document.hidden)go((idx()+1)%figs.length)},3500);
+['touchstart','pointerdown','mouseenter'].forEach(function(e){c.addEventListener(e,function(){paused=true},{passive:true})});
+['touchend','pointerup','mouseleave'].forEach(function(e){c.addEventListener(e,function(){setTimeout(function(){paused=false},4000)},{passive:true})});
+});
 </script></body></html>
