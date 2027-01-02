@@ -95,6 +95,25 @@ footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
 .recruit ol{margin:0;padding-left:22px;color:#eaf3ff;line-height:1.9}
 .recruit .note{background:rgba(255,197,61,.16);border:1px solid rgba(255,197,61,.45);border-radius:14px;padding:14px 16px;margin-top:16px;line-height:1.75}
 .cta-btn{background:#06c755!important;color:#fff!important}
+
+.signup{background:#fff;color:#0a2a5e;border-radius:26px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:left}
+.signup h2{color:#0a2a5e}.signup .lead{color:#425a7d}
+.signup label{display:block;font-weight:800;margin:16px 0 6px}
+.signup input[type=text],.signup input[type=email]{width:100%;padding:14px 16px;border-radius:12px;border:2px solid #c8d6ec;font-size:17px;font-family:inherit;color:#0a2a5e;background:#fff}
+.signup input.err{border-color:#c0392b;outline:3px solid rgba(192,57,43,.22)}
+.signup .hint{display:none;color:#c0392b;font-weight:900;font-size:18px;margin-top:6px}
+.signup .choices{display:grid;gap:10px;margin-top:6px}
+@media(min-width:640px){.signup .choices{grid-template-columns:repeat(3,1fr)}}
+.signup .choice{border:2px solid #c8d6ec;border-radius:14px;padding:12px 14px;font-weight:800;display:flex;gap:8px;align-items:center;margin:0;cursor:pointer}
+.signup .choice input{width:20px;height:20px;accent-color:#06c755}
+.signup .consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-weight:500}
+.signup .consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#06c755}
+#signup-summary{display:none;background:#fdecea;color:#c0392b;border:1.5px solid #c0392b;border-radius:14px;padding:14px 16px;font-weight:900;margin:16px 0}
+.signup-submit{width:100%;background:#06c755;color:#fff;border:0;border-radius:16px;font-size:21px;font-weight:900;padding:17px;margin-top:22px;cursor:pointer;font-family:inherit;min-height:58px}
+.signup .email-alt{color:#425a7d;text-align:center;margin:14px 0 0}
+.copy-btn{border:2px solid #0a2a5e;background:#fff;color:#0a2a5e;border-radius:10px;padding:6px 14px;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;margin-left:8px}
+.email-box{border:2px dashed #c8d6ec;border-radius:14px;padding:14px 16px;margin-top:14px;background:#f7faff;color:#0a2a5e}
+.email-box pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.7;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -110,7 +129,7 @@ footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
         <ul class="points">
           <li>無廣告</li><li>不干擾鎖定畫面</li><li>三種尺寸任選</li><li>顏色透明自己調</li>
         </ul>
-        <a class="hero-cta" href="https://line.me/R/oaMessage/@988scppf/?%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC%0AGmail%EF%BC%9A%0A%E6%83%B3%E6%B8%AC%EF%BC%9A%E5%A4%A9%E6%B0%A3%20/%20%E7%AD%86%E8%A8%98%20/%20%E5%85%A9%E6%94%AF"><span>用 LINE 報名封測<small>點下去預填訊息，補上你的 Gmail 就能送出</small></span></a>
+        <a class="hero-cta" href="#signup-form"><span>填表報名封測<small>在下方直接填欄位，按「報名完成」跳 LINE 送出</small></span></a>
       </div>
       <figure style="margin:0">
         <img class="hero-shot" src="assets/board.svg" alt="天氣看板 4×5 真實畫面：大時鐘、21 度毛毛雨、高低溫、載具條碼與紫外線、風速、濕度、降雨機率四卡">
@@ -118,6 +137,68 @@ footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
       </figure>
     </div>
   </header>
+
+
+  <!-- 封測報名表：第一屏後立刻看到 -->
+  <section id="signup-form" aria-labelledby="signup-h" style="padding-top:34px">
+    <div class="signup">
+      <h2 id="signup-h">封測報名表</h2>
+      <p class="lead">直接在這裡填，填完按「報名完成」，會跳到官方 LINE @988scppf，訊息已幫你打好，在 LINE 按送出才完成報名，並領取你的終身優惠碼。</p>
+      <form id="closed-test-form" novalidate>
+        <div id="signup-summary" role="alert"></div>
+        <label for="ct-nickname">暱稱</label>
+        <input id="ct-nickname" type="text" placeholder="例如：小明" autocomplete="nickname">
+        <div class="hint" data-h="ct-nickname">請填寫暱稱</div>
+
+        <label for="ct-gmail">Play Gmail（手機 Google Play 用的同一個帳號）</label>
+        <input id="ct-gmail" type="email" placeholder="例如：name@gmail.com" autocomplete="email">
+        <div class="hint" data-h="ct-gmail">請填寫正確的 Gmail</div>
+
+        <label for="ct-phone-model">手機型號</label>
+        <input id="ct-phone-model" type="text" placeholder="例如：Pixel 8 / Samsung S24">
+        <div class="hint" data-h="ct-phone-model">請填寫手機型號</div>
+
+        <label for="ct-android">Android 版本</label>
+        <input id="ct-android" type="text" placeholder="例如：Android 14">
+        <div class="hint" data-h="ct-android">請填寫 Android 版本</div>
+
+        <label>想測哪支（已幫你選好）</label>
+        <div class="choices" role="radiogroup" aria-label="想測哪支">
+          <label class="choice"><input type="radio" name="ct-app" value="天氣小工具" checked>天氣小工具</label>
+          <label class="choice"><input type="radio" name="ct-app" value="我的筆記">我的筆記</label>
+          <label class="choice"><input type="radio" name="ct-app" value="兩支都測">兩支都測</label>
+        </div>
+
+        <label>能否配合連續 14 天測試</label>
+        <div class="choices" role="radiogroup" aria-label="能否配合連續14天">
+          <label class="choice"><input type="radio" name="ct-14days" value="是，能配合連續14天" checked>是，能配合</label>
+        </div>
+
+        <label for="ct-contact">聯絡方式（選填）</label>
+        <input id="ct-contact" type="text" placeholder="LINE ID 或電話，可不填">
+
+        <div class="consent"><input id="ct-consent" type="checkbox"><label for="ct-consent" style="margin:0;font-weight:500">我同意 Gmail 僅用於封測通知、加入測試名單與上線後免費資格通知，不作其他行銷用途。</label></div>
+        <div class="hint" data-h="ct-consent">請勾選同意後再送出</div>
+
+        <button class="signup-submit" id="ct-submit" type="submit">報名完成</button>
+        <p style="text-align:center;color:#425a7d;font-size:14px;margin:8px 0 0">加 LINE 直接詢問及報名（@988scppf）</p>
+        <p class="email-alt">不加 LINE 也可以用 Email 報名<br>開發者 Email：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:800">opsindy2021b@gmail.com</a><button type="button" class="copy-btn" data-copy="opsindy2021b@gmail.com">複製 Email</button></p>
+        <div class="email-box">
+          <b>Email 內容（複製後貼到 Email，填好寄出）</b><button type="button" class="copy-btn" data-copy-target="email-template">複製內容</button>
+          <pre id="email-template">主旨：我要報名 Google Play 封測，並領取我的終身優惠碼
+
+暱稱：
+Play Gmail（手機 Google Play 用的同一個帳號）：
+手機型號：
+Android 版本：
+想測哪支（天氣小工具／我的筆記／兩支都測）：
+能否配合連續 14 天測試：是，能配合
+聯絡方式（選填）：
+同意：我同意 Gmail 僅用於封測通知、加入測試名單與上線後免費資格通知，不作其他行銷用途。</pre>
+        </div>
+      </form>
+    </div>
+  </section>
 
   <!-- 三種小工具 -->
   <section aria-labelledby="widgets-h">
@@ -240,13 +321,13 @@ footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
     <p class="lead">App 尚未公開上架，現在招募封閉測試員搶先體驗。真人用自己的手機加入，幫我們把桌面看板測到順。</p>
     <div class="recruit">
       <ol>
-        <li>按下方按鈕，用 <b>LINE 傳你的 Gmail</b> 給我們（訊息已預填，補上 Gmail 就好）</li>
+        <li>在上方<b>封測報名表</b>直接填欄位，按「報名完成」跳 LINE 送出預填訊息</li>
         <li>我們把你加入封閉測試名單，寄測試連結給你</li>
         <li>用你自己的手機點連結，從 Google Play 下載</li>
         <li>連續使用 <b>14 天</b>，期間回報使用感受</li>
       </ol>
       <div class="note">封測員福利：上線後如果收費，封閉測試員<b>免費使用</b>。願意的話，也可以同時測試另一支「我的筆記」App。</div>
-      <p style="color:var(--mut)">不用 LINE 也可寄 Email 報名，寫上 Gmail 和想測哪一支（天氣／筆記／兩支）：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:700">opsindy2021b@gmail.com</a></p>
+      <p style="color:var(--mut)">用 LINE 報名，加 LINE 直接詢問及報名（@988scppf）；或寄開發者 Email，寫上 Gmail 和想測哪一支（天氣／筆記／兩支）：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:700">opsindy2021b@gmail.com</a></p>
     </div>
   </section>
 
@@ -273,7 +354,7 @@ footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
 </main>
 
 <!-- 單一報名按鈕 -->
-    <a class="cta-btn" href="https://line.me/R/oaMessage/@988scppf/?%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC%0AGmail%EF%BC%9A%0A%E6%83%B3%E6%B8%AC%EF%BC%9A%E5%A4%A9%E6%B0%A3%20/%20%E7%AD%86%E8%A8%98%20/%20%E5%85%A9%E6%94%AF" aria-label="用 LINE 報名 Google Play 封測"><span>用 LINE 報名封測</span></a>
+    <a class="cta-btn" href="#signup-form" aria-label="填表報名 Google Play 封測"><span>填表報名封測</span></a>
   </div>
 </div>
 
@@ -308,6 +389,51 @@ footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
   });
   range.addEventListener('input',paint);
   paint();
+
+  // 封測報名表：驗證後跳 LINE 預填
+  var ctForm=document.getElementById('closed-test-form');
+  if(ctForm){
+    ctForm.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var v=function(id){return document.getElementById(id).value.trim()};
+      var errs=[],first=null;
+      function check(id,ok,msg){
+        var el=document.getElementById(id),h=document.querySelector('[data-h="'+id+'"]');
+        if(!ok){errs.push(msg);if(el.classList)el.classList.add('err');if(h)h.style.display='block';if(!first)first=el;}
+        else{if(el.classList)el.classList.remove('err');if(h)h.style.display='none';}
+      }
+      check('ct-nickname',!!v('ct-nickname'),'請填寫暱稱');
+      check('ct-gmail',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('ct-gmail')),'請填寫正確的 Gmail');
+      check('ct-phone-model',!!v('ct-phone-model'),'請填寫手機型號');
+      check('ct-android',!!v('ct-android'),'請填寫 Android 版本');
+      check('ct-consent',document.getElementById('ct-consent').checked,'請勾選同意後再送出');
+      var summary=document.getElementById('signup-summary');
+      if(errs.length){
+        summary.style.display='block';
+        summary.textContent='還差一點，補好就能送出：'+errs.join('、');
+        first.scrollIntoView({behavior:'smooth',block:'center'});
+        if(first.focus)first.focus();
+        return;
+      }
+      summary.style.display='none';
+      var app=document.querySelector('input[name="ct-app"]:checked').value;
+      var days=document.querySelector('input[name="ct-14days"]:checked').value;
+      var contact=v('ct-contact')||'（未填）';
+      var msg='我要報名 Google Play 封測，並領取我的終身優惠碼\n暱稱：'+v('ct-nickname')+'\nPlay Gmail：'+v('ct-gmail')+'\n手機型號：'+v('ct-phone-model')+'\nAndroid 版本：'+v('ct-android')+'\n想測：'+app+'\n能否配合連續14天：'+days+'\n聯絡方式：'+contact+'\n同意：Gmail 僅用於封測通知／名單／免費資格';
+      var url='https://line.me/R/oaMessage/@988scppf/?'+encodeURIComponent(msg);
+      location.href=url;
+    });
+  }
+
+  // 複製按鈕（Email 與 Email 內容）
+  function copyText(t,btn){
+    function done(){var o=btn.textContent;btn.textContent='已複製';setTimeout(function(){btn.textContent=o},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});}
+    else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText(b.getAttribute('data-copy'),b);});});
+  document.querySelectorAll('[data-copy-target]').forEach(function(b){b.addEventListener('click',function(){copyText(document.getElementById(b.getAttribute('data-copy-target')).textContent,b);});});
 })();
 </script>
 </body>
