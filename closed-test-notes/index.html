@@ -6,44 +6,48 @@
 <meta property="og:description" content="上課會議邊錄邊記，傳給 AI 整理逐字稿、摘要、重點、待辦。封測招募中，用 LINE 傳 Gmail 報名。">
 <meta property="og:image" content="assets/recording.svg">
 <title>Google Play 封測員招募｜AI 筆記本（我的筆記）</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(900px 500px at 80% -100px,rgba(94,178,255,.45),transparent 60%),radial-gradient(700px 420px at 10% 200px,rgba(255,197,61,.18),transparent 60%),linear-gradient(180deg,#123f83 0,#0a2a5e 480px,#071c40 100%);color:#fff;line-height:1.65;padding-bottom:110px}
-a{color:inherit}img{max-width:100%;display:block}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.hero{padding:44px 0 26px;text-align:center}.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:14px}.badge b{color:#ffc53d}
-.cross{display:block;margin-top:10px;font-size:14px;color:#bfe3ee}
-h1{font-size:clamp(40px,10vw,68px);text-shadow:0 6px 30px rgba(0,0,0,.35);line-height:1.15;margin:18px 0 10px}h1 .hl{color:#ffc53d}
-.sub{font-size:clamp(17px,4.5vw,22px);color:#c7e2ec;margin:0 auto;max-width:660px}
-.points{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 6px;padding:0;list-style:none}.points li{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:15px}
-.hero-shot{width:min(420px,100%);transform:rotate(1.5deg);margin:22px auto 0;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
-.caption{text-align:center;color:#c7e2ec;font-size:14px;margin:12px 0 0}
-.hero-cta{display:inline-flex;flex-direction:column;align-items:center;background:#06c755;color:#fff;font-weight:800;font-size:19px;text-decoration:none;border-radius:16px;padding:15px 26px;margin-top:22px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.hero-cta small{font-size:13px;font-weight:500}
-@media(min-width:760px){.hero-grid{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:center;text-align:left}.hero .points{justify-content:flex-start}.hero .sub{margin:0}.hero-shot{margin-top:0}}
-section{padding:56px 0 10px}h2{font-size:clamp(26px,6vw,38px);line-height:1.3;margin:0 0 8px}.lead{color:#c7e2ec;font-size:17px;margin:0 0 22px;max-width:700px}
-.rows{display:grid;gap:14px}@media(min-width:760px){.rows{grid-template-columns:1fr 1fr}}
-.row{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px}.row h3{margin:0 0 6px;font-size:20px}.row p{margin:0;color:#c7e2ec}
-.split{display:grid;gap:22px;align-items:center}@media(min-width:760px){.split{grid-template-columns:1fr 340px}}
-.shot{border-radius:28px;transform:rotate(-1deg);overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(0,0,0,.4);max-width:340px;width:100%;margin:0 auto}
-.recruit{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px}.recruit ol{margin:0;padding-left:22px;line-height:1.9}
-.note{background:rgba(255,197,61,.16);border:1px solid rgba(255,197,61,.45);border-radius:14px;padding:14px 16px;margin-top:16px}
-footer{padding:44px 0 10px;text-align:center;color:#c7e2ec;font-size:14px}
-.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(6,32,42,.9);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.18);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
-.cta-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px}.cta-text{flex:1}.cta-text b{display:block}.cta-text span{color:#c7e2ec;font-size:13px}
-.cta-btn{background:#06c755;color:#fff;font-weight:800;font-size:17px;text-decoration:none;border-radius:14px;padding:13px 22px;min-height:52px;display:inline-flex;align-items:center}
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,"SF Pro TC","PingFang TC","Noto Sans TC",system-ui,sans-serif;background:#fbfbfd;color:#1d1d1f;line-height:1.5;letter-spacing:.01em;padding-bottom:110px;-webkit-font-smoothing:antialiased}
+a{color:#0066cc;text-decoration:none}a:hover{text-decoration:underline}img{max-width:100%;display:block}.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.hero{padding:96px 0 40px;text-align:center}.badge{display:inline-block;color:#b64400;font-weight:600;font-size:15px}.badge b{font-weight:600}
+.cross{display:block;margin-top:14px;font-size:15px}
+h1{font-size:clamp(44px,9vw,80px);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:16px 0 18px}h1 .hl{background:linear-gradient(90deg,#0090ff,#a259ff,#ff6482);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(19px,4vw,26px);color:#6e6e73;margin:0 auto;max-width:680px;line-height:1.45}
+.points{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 0;padding:0;list-style:none}.points li{background:#f5f5f7;border-radius:999px;padding:8px 16px;font-size:15px;color:#424245}
+.hero-shot{width:min(380px,88%);margin:56px auto 0;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.caption{text-align:center;color:#86868b;font-size:14px;margin:16px 0 0}
+.hero-cta{display:inline-block;background:#0071e3;color:#fff;font-size:18px;border-radius:999px;padding:14px 30px;margin-top:34px}
+.hero-cta small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+section{padding:110px 0 0;text-align:center}h2{font-size:clamp(34px,7vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:0 0 16px}
+.lead{color:#6e6e73;font-size:clamp(17px,3.5vw,21px);margin:0 auto 44px;max-width:640px;line-height:1.55}
+.rows{display:grid;gap:16px;text-align:left}@media(min-width:760px){.rows{grid-template-columns:1fr 1fr}}
+.row{background:#f5f5f7;border-radius:28px;padding:34px 32px}.row h3{margin:0 0 8px;font-size:22px;letter-spacing:-.01em}.row p{margin:0;color:#6e6e73;font-size:16px;line-height:1.6}
+.split{display:grid;gap:40px;justify-items:center}.split .rows{width:100%}
+.shot{border-radius:40px;box-shadow:0 24px 60px rgba(0,0,0,.14);width:min(340px,88%);margin:0 auto}
+.recruit{background:#f5f5f7;border-radius:28px;padding:36px 32px;text-align:left;max-width:720px;margin:0 auto}.recruit ol{margin:0;padding-left:22px;line-height:2;color:#424245}
+.note{background:#fff;border-radius:18px;padding:18px 20px;margin-top:20px;color:#424245}
+footer{padding:110px 0 20px;text-align:center;color:#86868b;font-size:14px;line-height:1.9}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.08);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.cta-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px}.cta-text{flex:1}.cta-text b{display:block}.cta-text span{color:#86868b;font-size:13px}
+.cta-btn{background:#0071e3;color:#fff;font-size:16px;border-radius:999px;padding:12px 26px;min-height:48px;display:inline-flex;align-items:center}
 @media(max-width:520px){.cta-text{display:none}.cta-btn{flex:1;justify-content:center}}
-.signup{background:#fff;color:#0b2f3d;border-radius:26px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:left}
-.signup .lead{color:#425a7d}.signup label{display:block;font-weight:800;margin:16px 0 6px}
-.signup input[type=text],.signup input[type=email]{width:100%;padding:14px 16px;border-radius:12px;border:2px solid #c8d6ec;font-size:17px;font-family:inherit;color:#0b2f3d}
-.signup input.err{border-color:#c0392b}.signup .hint{display:none;color:#c0392b;font-weight:900;margin-top:6px}
+.signup{background:#fff;border-radius:32px;padding:44px 30px;box-shadow:0 20px 60px rgba(0,0,0,.08);text-align:left;max-width:720px;margin:0 auto}
+.signup h2{font-size:36px;text-align:center}.signup .lead{font-size:16px;text-align:center;margin-bottom:10px}
+.signup label{display:block;font-weight:600;margin:22px 0 8px}
+.signup input[type=text],.signup input[type=email]{width:100%;padding:15px 18px;border-radius:14px;border:1px solid #d2d2d7;background:#fbfbfd;font-size:17px;font-family:inherit;color:#1d1d1f}
+.signup input:focus{outline:2px solid #0071e3;border-color:transparent}
+.signup input.err{border-color:#d70015}.signup .hint{display:none;color:#d70015;font-weight:600;margin-top:6px}
 .choices{display:grid;gap:10px;margin-top:6px}@media(min-width:640px){.choices{grid-template-columns:repeat(3,1fr)}}
-.choice{border:2px solid #c8d6ec;border-radius:14px;padding:12px 14px;font-weight:800;display:flex;gap:8px;align-items:center;margin:0!important;cursor:pointer}
-.choice input{width:20px;height:20px;accent-color:#06c755}
-.consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px}.consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#06c755}
-#signup-summary{display:none;background:#fdecea;color:#c0392b;border:1.5px solid #c0392b;border-radius:14px;padding:14px 16px;font-weight:900;margin:16px 0}
-.signup-submit{width:100%;background:#06c755;color:#fff;border:0;border-radius:16px;font-size:21px;font-weight:900;padding:17px;margin-top:22px;cursor:pointer;font-family:inherit;min-height:58px}
-.email-alt{color:#425a7d;text-align:center;margin:14px 0 0}.copy-btn{border:2px solid #0b2f3d;background:#fff;color:#0b2f3d;border-radius:10px;padding:6px 14px;font-weight:900;cursor:pointer;font-family:inherit;margin-left:8px}
-.email-box{border:2px dashed #c8d6ec;border-radius:14px;padding:14px 16px;margin-top:14px;background:#f7faff}.email-box pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.7;margin:8px 0 0}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}@media(min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}.gallery figure{margin:0}.gallery img{border-radius:20px;border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.35);width:100%}.gallery figcaption{margin-top:10px}.gallery b{display:block;font-size:17px}.gallery span{color:#c7e2ec;font-size:14px;line-height:1.55;display:block}</style></head><body><main class="wrap">
+.choice{border:1px solid #d2d2d7;border-radius:16px;padding:14px 16px;font-weight:600;display:flex;gap:8px;align-items:center;margin:0!important;cursor:pointer}
+.choice input{width:20px;height:20px;accent-color:#0071e3}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:24px}.consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#0071e3}
+#signup-summary{display:none;background:#fff2f2;color:#d70015;border-radius:16px;padding:16px 18px;font-weight:600;margin:16px 0}
+.signup-submit{width:100%;background:#0071e3;color:#fff;border:0;border-radius:999px;font-size:19px;font-weight:600;padding:17px;margin-top:26px;cursor:pointer;font-family:inherit;min-height:58px}
+.email-alt{color:#6e6e73;text-align:center;margin:18px 0 0}.copy-btn{border:1px solid #d2d2d7;background:#fff;color:#0066cc;border-radius:999px;padding:6px 16px;font-weight:600;cursor:pointer;font-family:inherit;margin-left:8px}
+.email-box{border:1px dashed #d2d2d7;border-radius:18px;padding:18px;margin-top:16px;background:#fbfbfd}.email-box pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.7;margin:10px 0 0;color:#424245}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;text-align:center}@media(min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery figure{margin:0}.gallery img{border-radius:32px;box-shadow:0 18px 44px rgba(0,0,0,.12);width:100%}
+.gallery figcaption{margin-top:16px}.gallery b{display:block;font-size:18px}.gallery span{color:#6e6e73;font-size:14px;line-height:1.55;display:block;margin-top:4px}
+@media(max-width:759px){section{padding-top:84px}.hero{padding-top:72px}}</style></head><body><main class="wrap">
 <header class="hero"><div class="hero-grid"><div>
 <span class="badge"><b>Google Play 封測招募中</b> 尚未公開上架</span>
 <a class="cross" href="../closed-test/">也看看另一支：天氣小工具封測招募 →</a>
@@ -53,7 +57,7 @@ footer{padding:44px 0 10px;text-align:center;color:#c7e2ec;font-size:14px}
 <a class="hero-cta" href="#signup-form">用 LINE 報名封測<small>填表按「報名完成」跳 LINE 送出，領終身優惠碼</small></a>
 </div><figure style="margin:0"><img class="hero-shot" src="assets/recording.svg" alt="AI 筆記本錄音中實際畫面：錄音計時、停止與暫停、拍照錄影與畫重點工具列"><figcaption class="caption">錄音中實際畫面</figcaption></figure>
 </div></header>
-<section style="padding-top:10px"><div class="gallery" style="grid-template-columns:repeat(3,1fr)">
+<section style="padding-top:70px"><div class="gallery" style="grid-template-columns:repeat(3,1fr)">
 <figure><img src="assets/recording.svg" alt="錄音中實際畫面"><figcaption><b>背景錄音</b><span>鎖屏切 App 都繼續錄</span></figcaption></figure>
 <figure><img src="assets/ai.svg" alt="AI 整理實際畫面"><figcaption><b>AI 整理</b><span>逐字稿摘要重點待辦</span></figcaption></figure>
 <figure><img src="assets/theme-color.svg?v=20270102b" alt="設定選顏色實際畫面"><figcaption><b>自己選顏色</b><span>設定裡點色塊就換</span></figcaption></figure>
@@ -105,10 +109,10 @@ footer{padding:44px 0 10px;text-align:center;color:#c7e2ec;font-size:14px}
 <li>用你自己的手機點連結，從 Google Play 下載</li>
 <li>連續使用 <b>14 天</b>，期間回報使用感受</li></ol>
 <div class="note">封測員福利：上線後如果收費，封閉測試員<b>免費使用</b>。願意的話，也可以同時測試另一支「天氣小工具」App。</div>
-<p style="color:#c7e2ec">用 LINE 報名，加 LINE 直接詢問及報名（@988scppf）；或寄開發者 Email，寫上 Gmail 和想測哪一支（筆記／天氣／兩支）：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:700">opsindy2021b@gmail.com</a></p>
+<p style="color:#6e6e73">用 LINE 報名，加 LINE 直接詢問及報名（@988scppf）；或寄開發者 Email，寫上 Gmail 和想測哪一支（筆記／天氣／兩支）：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:700">opsindy2021b@gmail.com</a></p>
 </div></section>
 
-<section id="signup-form" style="padding-top:34px"><div class="signup">
+<section id="signup-form" ><div class="signup">
 <h2>封測報名表</h2>
 <p class="lead">直接在這裡填，填完按「報名完成」，會跳到官方 LINE @988scppf，訊息已幫你打好，在 LINE 按送出才完成報名，並領取你的終身優惠碼。</p>
 <form id="closed-test-form" novalidate><div id="signup-summary" role="alert"></div>
@@ -125,7 +129,7 @@ footer{padding:44px 0 10px;text-align:center;color:#c7e2ec;font-size:14px}
 <div class="consent"><input id="ct-consent" type="checkbox"><label for="ct-consent" style="margin:0;font-weight:500">我同意 Gmail 僅用於封測通知、加入測試名單與上線後免費資格通知，不作其他行銷用途。</label></div>
 <div class="hint" data-h="ct-consent">請勾選同意後再送出</div>
 <button class="signup-submit" type="submit">報名完成</button>
-<p style="text-align:center;color:#425a7d;font-size:14px;margin:8px 0 0">加 LINE 直接詢問及報名（@988scppf）</p>
+<p style="text-align:center;color:#86868b;font-size:14px;margin:8px 0 0">加 LINE 直接詢問及報名（@988scppf）</p>
 <p class="email-alt">不加 LINE 也可以用 Email 報名<br>開發者 Email：<a href="mailto:opsindy2021b@gmail.com?subject=%E6%88%91%E8%A6%81%E5%A0%B1%E5%90%8D%20Google%20Play%20%E5%B0%81%E6%B8%AC" style="font-weight:800">opsindy2021b@gmail.com</a><button type="button" class="copy-btn" data-copy="opsindy2021b@gmail.com">複製 Email</button></p>
 <div class="email-box"><b>Email 內容（複製後貼到 Email，填好寄出）</b><button type="button" class="copy-btn" data-copy-target="email-template">複製內容</button>
 <pre id="email-template">主旨：我要報名 Google Play 封測，並領取我的終身優惠碼
